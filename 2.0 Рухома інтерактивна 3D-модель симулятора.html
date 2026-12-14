@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Модель: Симулятор Agro 4.0 (Повна версія)</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e9ecef; 
+        }
+        #ui-container { 
+            position: absolute; 
+            top: 15px; 
+            left: 15px; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 15px 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            border: 1px solid #ccc;
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 320px;
+        }
+        h3, h4 { margin-top: 0; margin-bottom: 10px; color: #333; }
+        h3 { font-size: 16px; }
+        h4 { font-size: 14px; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px; }
+        .control-group { margin-bottom: 8px; }
+        label { 
+            display: flex; 
+            align-items: center;
+            cursor: pointer; 
+            font-size: 14px;
+            color: #444;
+        }
+        .radio-label { display: inline-flex; margin-right: 10px; margin-bottom: 10px;}
+        input[type="checkbox"], input[type="radio"] { margin-right: 6px; cursor: pointer; }
+        .color-box {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
+            border: 1px solid #888;
+            border-radius: 2px;
+        }
+        .btn {
+            background-color: #f0f0f0;
+            border: 1px solid #aaa;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            width: 100%;
+        }
+        .btn:hover { background-color: #e0e0e0; }
+        .instruction {
+            font-size: 12px;
+            color: #666;
+            background: #fff3cd;
+            padding: 8px;
+            border-radius: 4px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui-container">
+        <h3>Керування кокпітом (Agro 4.0)</h3>
+        
+        <div class="instruction">
+            <strong>Інструкція:</strong> Зробіть подвійний клік по будь-якій деталі, щоб вибрати її. Вона підсвітиться, і ви зможете її змінити.
+        </div>
+
+        <h4>Редагування</h4>
+        <label class="radio-label"><input type="radio" name="transformMode" value="translate" checked> Перемістити</label>
+        <label class="radio-label"><input type="radio" name="transformMode" value="rotate"> Обертати</label>
+        <label class="radio-label"><input type="radio" name="transformMode" value="scale"> Масштабувати</label>
+        
+        <button class="btn" id="detachBtn" style="margin-top: 5px;">Зняти виділення</button>
+
+        <h4>Видимість вузлів</h4>
+        <div id="checkboxes"></div>
+    </div>
+
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { TransformControls } from 'three/addons/controls/TransformControls.js';
+        import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+        // НАЛАШТУВАННЯ СЦЕНИ
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xdde2e6); 
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(3, 2, 4);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap; 
+        document.body.appendChild(renderer.domElement);
+
+        const orbitControls = new OrbitControls(camera, renderer.domElement);
+        orbitControls.enableDamping = true;
+        orbitControls.target.set(0, 0.5, 0);
+
+        // ОСВІТЛЕННЯ
+        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+        dirLight.position.set(5, 10, 5);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048; 
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        scene.add(new THREE.GridHelper(5, 10, 0x999999, 0xdddddd));
+
+        const transformControl = new TransformControls(camera, renderer.domElement);
+        transformControl.addEventListener('dragging-changed', function (event) {
+            orbitControls.enabled = !event.value;
+        });
+        scene.add(transformControl);
+
+        // ВУЗЛИ ТА МАТЕРІАЛИ
+        const parts = [
+            { id: 'frame', name: 'Рама', hex: 0x666666, group: new THREE.Group() }, 
+            { id: 'seat', name: 'Крісло', hex: 0xffcc00, group: new THREE.Group() },
+            { id: 'wheelBase', name: 'Блок керма', hex: 0x22aa44, group: new THREE.Group() },
+            { id: 'wheel', name: 'Кермо', hex: 0xcc0000, group: new THREE.Group() },
+            { id: 'pedals', name: 'Педальний вузол', hex: 0x8833cc, group: new THREE.Group() },
+            { id: 'shifter', name: 'Селектор КПП', hex: 0x654321, group: new THREE.Group() },
+            { id: 'joysticks', name: 'Джойстики', hex: 0x33bbaa, group: new THREE.Group() },
+            { id: 'buttonPanel', name: 'Пульт керування', hex: 0x444444, group: new THREE.Group() },
+            { id: 'pc', name: 'Системний блок ПК', hex: 0xdd6611, group: new THREE.Group() },
+            { id: 'monitors', name: 'Монітори', hex: 0x2266cc, group: new THREE.Group() },
+            { id: 'monitorStand', name: 'Стійка моніторів', hex: 0xdd6611, group: new THREE.Group() }
+        ];
+
+        const materials = {};
+        const allMeshes = [];
+
+        parts.forEach(part => {
+            scene.add(part.group);
+            const isMetal = part.id === 'frame' || part.id === 'monitorStand';
+            materials[part.id] = new THREE.MeshStandardMaterial({ 
+                color: part.hex, 
+                roughness: isMetal ? 0.4 : 0.7, 
+                metalness: isMetal ? 0.6 : 0.1 
+            });
+        });
+
+        function createMesh(geo, matId, x, y, z, rotX=0, rotY=0, rotZ=0) {
+            const mesh = new THREE.Mesh(geo, materials[matId]);
+            mesh.position.set(x, y, z);
+            mesh.rotation.set(rotX, rotY, rotZ);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            parts.find(p => p.id === matId).group.add(mesh);
+            allMeshes.push(mesh);
+            return mesh;
+        }
+
+        const t = 0.03;
+        const pipeGeo = (w,h,d) => new RoundedBoxGeometry(w,h,d, 4, 0.003);
+        const seatGeo = (w,h,d) => new RoundedBoxGeometry(w,h,d, 6, 0.03);
+        const plasticGeo = (w,h,d) => new RoundedBoxGeometry(w,h,d, 4, 0.005);
+
+        // --- РАМА ---
+        createMesh(pipeGeo(1.5, t, t), 'frame', 0, t/2, 0.4); 
+        createMesh(pipeGeo(1.5, t, t), 'frame', 0, t/2, -0.4);
+        createMesh(pipeGeo(t, t, 0.8), 'frame', -0.75, t/2, 0); 
+        createMesh(pipeGeo(t, t, 0.8), 'frame', 0.75, t/2, 0);
+        createMesh(pipeGeo(t, t, 0.8), 'frame', 0.15, t/2, 0); 
+        createMesh(pipeGeo(t, 0.75, t), 'frame', -0.3, 0.375, 0.37); 
+        createMesh(pipeGeo(t, 0.75, t), 'frame', -0.3, 0.375, -0.37); 
+        createMesh(pipeGeo(t, t, 0.74), 'frame', -0.3, 0.75, 0); 
+        createMesh(pipeGeo(t, 0.6, t), 'frame', 0.3, 0.3, 0.45); 
+        createMesh(pipeGeo(t, t, 0.3), 'frame', 0.3, 0.6, 0.45); 
+        createMesh(pipeGeo(t, 0.6, t), 'frame', 0.3, 0.3, -0.45); 
+        createMesh(pipeGeo(t, t, 0.3), 'frame', 0.3, 0.6, -0.45); 
+        createMesh(pipeGeo(t, 0.7, t), 'frame', -0.1, 0.35, -0.45);
+
+        // --- КРІСЛО ---
+        createMesh(seatGeo(0.5, 0.15, 0.5), 'seat', 0.35, 0.25, 0);
+        createMesh(seatGeo(0.1, 0.6, 0.5), 'seat', 0.55, 0.6, 0);
+        createMesh(seatGeo(0.3, 0.05, 0.1), 'seat', 0.4, 0.4, 0.3);
+        createMesh(seatGeo(0.3, 0.05, 0.1), 'seat', 0.4, 0.4, -0.3);
+
+        // --- БЛОК КЕРМА ТА КЕРМО ---
+        createMesh(plasticGeo(0.25, 0.15, 0.2), 'wheelBase', -0.35, 0.75, 0);
+        createMesh(new THREE.TorusGeometry(0.16, 0.03, 32, 64), 'wheel', -0.2, 0.8, 0, Math.PI/8, Math.PI/2, 0);
+
+        // --- ПЕДАЛІ ---
+        createMesh(plasticGeo(0.3, 0.05, 0.4), 'pedals', -0.55, 0.1, 0, 0, 0, -Math.PI/8);
+
+        // --- СЕЛЕКТОР КПП ---
+        createMesh(plasticGeo(0.15, 0.1, 0.15), 'shifter', 0.1, 0.05, -0.35); 
+        createMesh(new THREE.CylinderGeometry(0.015, 0.015, 0.55, 32), 'shifter', 0.1, 0.35, -0.35); 
+        createMesh(new THREE.SphereGeometry(0.035, 32, 32), 'shifter', 0.1, 0.62, -0.35); 
+
+        // --- ДЖОЙСТИКИ ---
+        createMesh(plasticGeo(0.15, 0.05, 0.15), 'joysticks', 0.3, 0.62, 0.45);
+        createMesh(new THREE.CylinderGeometry(0.02, 0.03, 0.15, 32), 'joysticks', 0.3, 0.7, 0.45);
+        createMesh(plasticGeo(0.15, 0.05, 0.15), 'joysticks', 0.3, 0.62, -0.45);
+        createMesh(new THREE.CylinderGeometry(0.02, 0.03, 0.15, 32), 'joysticks', 0.3, 0.7, -0.45);
+
+        // --- ПУЛЬТ КЕРУВАННЯ ---
+        createMesh(plasticGeo(0.05, 0.3, 0.4), 'buttonPanel', -0.1, 0.8, -0.5, 0, -Math.PI/3, 0);
+
+        // --- ПК ---
+        createMesh(plasticGeo(0.2, 0.5, 0.45), 'pc', -0.3, 0.25, -0.75, 0, Math.PI/2, 0);
+
+        // --- СТІЙКА ТА МОНІТОРИ ---
+        createMesh(pipeGeo(0.05, 1.2, 0.05), 'monitorStand', -0.85, 0.6, 0);
+        const monW = 0.03, monH = 0.35, monL = 0.6;
+        createMesh(plasticGeo(monW, monH, monL), 'monitors', -0.8, 1.0, 0); 
+        createMesh(plasticGeo(monW, monH, monL), 'monitors', -0.7, 1.0, 0.5, 0, Math.PI/6, 0); 
+        createMesh(plasticGeo(monW, monH, monL), 'monitors', -0.7, 1.0, -0.5, 0, -Math.PI/6, 0); 
+
+        // ЛОГІКА ПІДСВІЧУВАННЯ ТА ВИБОРУ
+        let activeGroup = null;
+
+        function highlightGroup(group) {
+            allMeshes.forEach(m => m.material.emissive.setHex(0x000000));
+            
+            if (group) {
+                group.children.forEach(m => {
+                    if (m.material) m.material.emissive.setHex(0x333333); 
+                });
+                transformControl.attach(group);
+                activeGroup = group;
+            } else {
+                transformControl.detach();
+                activeGroup = null;
+            }
+        }
+
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+
+        window.addEventListener('dblclick', (event) => {
+            if (event.target !== renderer.domElement) return;
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            
+            const intersects = raycaster.intersectObjects(allMeshes, false);
+            if (intersects.length > 0) {
+                const targetGroup = intersects[0].object.parent;
+                highlightGroup(targetGroup);
+            } else {
+                highlightGroup(null);
+            }
+        });
+
+        // Перемикання режимів трансформації (Додано масштабування)
+        document.querySelectorAll('input[name="transformMode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => transformControl.setMode(e.target.value));
+        });
+
+        document.getElementById('detachBtn').addEventListener('click', () => highlightGroup(null));
+
+        const container = document.getElementById('checkboxes');
+        parts.forEach(part => {
+            const div = document.createElement('div');
+            div.className = 'control-group';
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = true;
+            checkbox.addEventListener('change', (e) => {
+                part.group.visible = e.target.checked;
+                if(!e.target.checked && activeGroup === part.group) {
+                    highlightGroup(null);
+                }
+            });
+            const colorBox = document.createElement('span');
+            colorBox.className = 'color-box';
+            colorBox.style.backgroundColor = '#' + part.hex.toString(16).padStart(6, '0');
+            label.appendChild(checkbox);
+            label.appendChild(colorBox);
+            label.appendChild(document.createTextNode(part.name));
+            div.appendChild(label);
+            container.appendChild(div);
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            orbitControls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
