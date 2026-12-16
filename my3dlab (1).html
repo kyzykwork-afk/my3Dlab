@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my3Dlab — Вітрина та менеджер інтерактивних розробок</title>
+  <meta name="description" content="Каталог і менеджер інтерактивних 3D-лабораторій та освітніх HTML-розробок my3Dlab на GitHub Pages." />
+  <meta property="og:title" content="my3Dlab — Вітрина інтерактивних розробок" />
+  <meta property="og:description" content="Інтерактивні 3D-сцени, навчальні лабораторії та симуляції з постійними посиланнями для учнів." />
+  <meta property="og:type" content="website" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none';" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3E3D%3C/text%3E%3C/svg%3E" />
+
+  <!-- Миттєве застосування теми до першого рендеру (без мерехтіння) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('my3dlab_theme');
+        if (saved === 'dark' || saved === 'light' || saved === 'sepia') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* === ТЕМИ ОФОРМЛЕННЯ (РЕЖИМИ ДЛЯ ОЧЕЙ) === */
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1419;
+      --bg-gradient: radial-gradient(ellipse 90% 55% at 85% -10%, rgba(14, 116, 144, 0.16) 0%, transparent 60%);
+      --bg-header: rgba(15, 20, 25, 0.88);
+      --bg-sidebar: #141b22;
+      --bg-card: #171f27;
+      --bg-elevated: #202a34;
+      --bg-elevated-hover: #293542;
+      --bg-input: #10161c;
+      --bg-preview: #0b1015;
+      --bg-placeholder: linear-gradient(145deg, #131a22, #1d2630);
+      --bg-backdrop: rgba(8, 12, 16, 0.78);
+      --border: #2a3642;
+      --border-strong: #3a4a5a;
+      --border-subtle: rgba(42, 54, 66, 0.65);
+      --text: #e6edf3;
+      --text-secondary: #c0ccd8;
+      --text-muted: #93a3b3;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-strong-hover: #0369a1;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-soft-border: rgba(56, 189, 248, 0.34);
+      --success: #22c55e;
+      --success-bg: #15803d;
+      --success-bg-hover: #166534;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-soft-border: rgba(34, 197, 94, 0.34);
+      --success-text: #86efac;
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.12);
+      --warning-soft-border: rgba(245, 158, 11, 0.34);
+      --warning-text: #fcd34d;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.13);
+      --danger-soft-hover: rgba(239, 68, 68, 0.24);
+      --danger-soft-border: rgba(239, 68, 68, 0.36);
+      --danger-text: #fca5a5;
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.36);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.58);
+      --shadow-toast: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --focus-ring: rgba(56, 189, 248, 0.55);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --overlay-bg: linear-gradient(to top, rgba(11, 16, 21, 0.84) 0%, rgba(11, 16, 21, 0.15) 55%, transparent 100%);
+      --overlay-btn-bg: rgba(23, 31, 39, 0.92);
+      --overlay-btn-text: #f1f5f9;
+      --code-bg: rgba(148, 163, 184, 0.14);
+      --brand-bg: linear-gradient(135deg, #0284c7, #0e7490);
+      --brand-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f6f9;
+      --bg-gradient: radial-gradient(ellipse 90% 50% at 85% -10%, rgba(2, 132, 199, 0.08) 0%, transparent 60%);
+      --bg-header: rgba(255, 255, 255, 0.90);
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef2f6;
+      --bg-elevated-hover: #e2e8f0;
+      --bg-input: #f8fafc;
+      --bg-preview: #e8eef4;
+      --bg-placeholder: linear-gradient(145deg, #edf2f7, #e2e9f0);
+      --bg-backdrop: rgba(15, 23, 42, 0.48);
+      --border: #d7e0e8;
+      --border-strong: #b9c7d4;
+      --border-subtle: rgba(215, 224, 232, 0.8);
+      --text: #16202a;
+      --text-secondary: #334352;
+      --text-muted: #58697a;
+      --accent: #0369a1;
+      --accent-strong: #0284c7;
+      --accent-strong-hover: #0369a1;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --accent-soft-border: rgba(2, 132, 199, 0.28);
+      --success: #16a34a;
+      --success-bg: #15803d;
+      --success-bg-hover: #166534;
+      --success-soft: rgba(22, 163, 74, 0.10);
+      --success-soft-border: rgba(22, 163, 74, 0.30);
+      --success-text: #166534;
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.10);
+      --warning-soft-border: rgba(217, 119, 6, 0.32);
+      --warning-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --danger-soft-hover: rgba(220, 38, 38, 0.16);
+      --danger-soft-border: rgba(220, 38, 38, 0.28);
+      --danger-text: #b91c1c;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.20);
+      --shadow-toast: 0 12px 30px rgba(15, 23, 42, 0.15);
+      --focus-ring: rgba(2, 132, 199, 0.45);
+      --overlay-bg: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.1) 55%, transparent 100%);
+      --overlay-btn-bg: rgba(255, 255, 255, 0.94);
+      --overlay-btn-text: #16202a;
+      --code-bg: rgba(15, 23, 42, 0.07);
+      --brand-bg: linear-gradient(135deg, #0284c7, #0369a1);
+      --brand-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    :root[data-theme="sepia"] {
+      color-scheme: light;
+      --bg: #f3ede0;
+      --bg-gradient: radial-gradient(ellipse 90% 50% at 85% -10%, rgba(180, 124, 58, 0.09) 0%, transparent 60%);
+      --bg-header: rgba(249, 244, 233, 0.92);
+      --bg-sidebar: #faf5ea;
+      --bg-card: #fcf8ef;
+      --bg-elevated: #ece3d1;
+      --bg-elevated-hover: #e2d6be;
+      --bg-input: #f7f1e4;
+      --bg-preview: #e8decb;
+      --bg-placeholder: linear-gradient(145deg, #ede5d4, #e3d8c2);
+      --bg-backdrop: rgba(54, 44, 32, 0.52);
+      --border: #d7cab2;
+      --border-strong: #bfaf92;
+      --border-subtle: rgba(215, 202, 178, 0.85);
+      --text: #2f281f;
+      --text-secondary: #4c4134;
+      --text-muted: #6c5e4d;
+      --accent: #245f5f;
+      --accent-strong: #2c6f6f;
+      --accent-strong-hover: #215757;
+      --accent-contrast: #fcf8ef;
+      --accent-soft: rgba(44, 111, 111, 0.11);
+      --accent-soft-border: rgba(44, 111, 111, 0.30);
+      --success: #2f7d4d;
+      --success-bg: #2f7d4d;
+      --success-bg-hover: #25643d;
+      --success-soft: rgba(47, 125, 77, 0.11);
+      --success-soft-border: rgba(47, 125, 77, 0.30);
+      --success-text: #205c37;
+      --warning: #a16207;
+      --warning-soft: rgba(161, 98, 7, 0.10);
+      --warning-soft-border: rgba(161, 98, 7, 0.30);
+      --warning-text: #7c4a03;
+      --danger: #b43c32;
+      --danger-soft: rgba(180, 60, 50, 0.09);
+      --danger-soft-hover: rgba(180, 60, 50, 0.16);
+      --danger-soft-border: rgba(180, 60, 50, 0.28);
+      --danger-text: #8f2a22;
+      --shadow-card: 0 8px 22px rgba(62, 48, 30, 0.09);
+      --shadow-modal: 0 24px 58px rgba(54, 42, 26, 0.22);
+      --shadow-toast: 0 12px 30px rgba(54, 42, 26, 0.18);
+      --focus-ring: rgba(44, 111, 111, 0.45);
+      --overlay-bg: linear-gradient(to top, rgba(47, 40, 31, 0.72) 0%, rgba(47, 40, 31, 0.08) 55%, transparent 100%);
+      --overlay-btn-bg: rgba(252, 248, 239, 0.94);
+      --overlay-btn-text: #2f281f;
+      --code-bg: rgba(76, 65, 52, 0.09);
+      --brand-bg: linear-gradient(135deg, #2c6f6f, #1f5252);
+      --brand-shadow: 0 4px 12px rgba(44, 111, 111, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--code-bg);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Redirect Splash Screen (?id=...) */
+    #redirectSplash {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+    }
+    #redirectSplash.active { display: flex; }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      text-align: left;
+      padding: 2px;
+      border-radius: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      box-shadow: var(--brand-shadow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand p { font-size: 12px; color: var(--text-muted); line-height: 1.3; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Theme Switcher (Eye-Care Modes) */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { color: var(--text); }
+    .theme-btn[aria-checked="true"] {
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    @media (max-width: 560px) {
+      .theme-btn .theme-label { display: none; }
+      .theme-btn { padding: 6px 8px; font-size: 14px; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-elevated-hover); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      border-color: transparent;
+      color: var(--accent-contrast);
+    }
+    .btn-primary:hover { background: var(--accent-strong-hover); border-color: transparent; }
+
+    .btn-success {
+      background: var(--success-bg);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-success:hover { background: var(--success-bg-hover); border-color: transparent; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-soft-border);
+      color: var(--danger-text);
+    }
+    .btn-danger:hover { background: var(--danger-soft-hover); border-color: var(--danger); }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning-soft-border);
+      color: var(--warning-text);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-icon { padding: 6px 8px; font-size: 13px; border-radius: 8px; min-width: 32px; }
+
+    /* App Layout */
+    .app-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 278px 1fr;
+      gap: 22px;
+      padding: 20px 20px 64px;
+      align-items: start;
+    }
+
+    .mobile-sidebar-toggle {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: 1fr; gap: 14px; padding: 14px 14px 56px; }
+      .mobile-sidebar-toggle { display: inline-flex; }
+      .sidebar { position: static !important; }
+      .sidebar-content { display: none; margin-top: 10px; }
+      .sidebar.mobile-open .sidebar-content { display: block; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      position: sticky;
+      top: 76px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 12px 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .folder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .folder-item:hover { background: var(--bg-elevated); }
+    .folder-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+    }
+    .folder-item.trash-item.active {
+      background: var(--danger-soft);
+      border-color: var(--danger-soft-border);
+    }
+
+    .folder-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+    .folder-item:hover .folder-btn { color: var(--text); }
+    .folder-item.active .folder-btn { color: var(--accent); font-weight: 600; }
+    .folder-item.trash-item.active .folder-btn { color: var(--danger-text); font-weight: 600; }
+
+    .folder-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .folder-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .folder-indent { padding-left: 20px; }
+
+    .folder-count {
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--code-bg);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .folder-actions {
+      display: none;
+      align-items: center;
+      padding-right: 6px;
+      gap: 2px;
+    }
+    body.is-admin .folder-item:hover .folder-actions,
+    body.is-admin .folder-item:focus-within .folder-actions,
+    body.is-admin .folder-item.active .folder-actions {
+      display: inline-flex;
+    }
+
+    .folder-mini-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 3px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .folder-mini-btn:hover { background: var(--bg-card); color: var(--text); }
+    .folder-mini-btn.del:hover { color: var(--danger-text); background: var(--danger-soft); }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    /* Main Content */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .result-count {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
+    }
+
+    .main-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-preview input { accent-color: var(--accent-strong); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Info / Action Banners */
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+    .banner.show { display: flex; }
+    .banner-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-soft-border);
+      color: var(--danger-text);
+    }
+    .banner-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning-soft-border);
+      color: var(--warning-text);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 440px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s, background-color 0.2s;
+    }
+    .search-wrap input:focus { border-color: var(--accent); outline: none; }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .search-clear:hover { color: var(--text); background: var(--bg-elevated); }
+    .search-clear.show { display: inline-flex; }
+
+    .sort-select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* Status pill */
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .status-pill.show { display: inline-flex; }
+    .status-pill.admin {
+      background: var(--success-soft);
+      border-color: var(--success-soft-border);
+      color: var(--success-text);
+    }
+    .status-pill.deploy {
+      background: var(--warning-soft);
+      border-color: var(--warning-soft-border);
+      color: var(--warning-text);
+    }
+    .status-pill.deploy.live {
+      background: var(--success-soft);
+      border-color: var(--success-soft-border);
+      color: var(--success-text);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+    .card[hidden] { display: none !important; }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-preview);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .preview-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 720px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      background: var(--bg-preview);
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      background: var(--bg-placeholder);
+      font-size: 12.5px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--overlay-bg);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .preview-box:hover .preview-overlay,
+    .preview-box:focus-within .preview-overlay { opacity: 1; }
+    @media (hover: none) {
+      .preview-overlay { opacity: 1; background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 45%); }
+    }
+
+    .overlay-btn {
+      background: var(--overlay-btn-bg);
+      color: var(--overlay-btn-text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(4px);
+    }
+    .overlay-btn:hover { background: var(--bg-card); color: var(--text); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--code-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.32;
+      overflow-wrap: anywhere;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.85;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .card-actions .btn-open { flex: 1 1 auto; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-modal);
+    }
+    .modal.modal-sm { max-width: 440px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-header h2 { font-size: 18px; line-height: 1.3; }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .close-btn:hover { color: var(--text); background: var(--bg-elevated); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+    .form-group input[type="text"],
+    .form-group input[type="password"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); outline: none; }
+    .form-group textarea { min-height: 82px; resize: vertical; }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      margin-top: 6px;
+    }
+    .checkbox-label input { accent-color: var(--accent-strong); width: 15px; height: 15px; cursor: pointer; }
+
+    .hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
+    .hint.warn { color: var(--warning-text); }
+
+    details.help-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--bg-input);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    details.help-details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details.help-details ol { margin: 8px 0 2px 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+      background: var(--bg-input);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .thumb-preview {
+      margin-top: 10px;
+      max-height: 140px;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .modal-preview {
+      max-width: 96vw;
+      width: 1220px;
+      height: 89vh;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-preview iframe {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-preview);
+    }
+    .preview-safety-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sync-list {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--bg-input);
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Busy Overlay */
+    #busyOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--bg-backdrop);
+      backdrop-filter: blur(4px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 20px;
+      text-align: center;
+    }
+    #busyOverlay.active { display: flex; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 600;
+      padding: 12px 18px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 13.5px;
+      box-shadow: var(--shadow-toast);
+      transform: translateY(120px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      max-width: min(420px, calc(100vw - 44px));
+    }
+    .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .toast.error { border-color: var(--danger); }
+    .toast.success { border-color: var(--success); }
+    .toast.warning { border-color: var(--warning); }
+
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    .admin-block { display: none !important; }
+    body.is-admin .admin-block { display: block !important; }
+    body.is-admin .status-pill.admin { display: inline-flex; }
+  </style>
+</head>
+<body>
+
+<!-- Постійне перенаправлення для посилань учнів (?id=...) -->
+<div id="redirectSplash">
+  <div class="spinner" id="redirectSpinner"></div>
+  <h2 id="redirectTitle">Відкриваємо розробку...</h2>
+  <p id="redirectMsg" style="color:var(--text-muted); max-width:440px;"></p>
+  <a id="redirectBackBtn" class="btn btn-primary" href="./" style="display:none; margin-top:8px;">← Перейти до каталогу my3Dlab</a>
+</div>
+
+<div id="busyOverlay" role="status" aria-live="polite">
+  <div class="spinner"></div>
+  <div id="busyText">Виконуємо операцію на GitHub...</div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <button type="button" class="brand" id="brandHome" aria-label="Повернутися до всіх розробок">
+      <div class="brand-icon" aria-hidden="true">3D</div>
+      <div>
+        <h1>my3Dlab</h1>
+        <p>Вітрина та менеджер інтерактивних розробок</p>
+      </div>
+    </button>
+
+    <div class="header-actions">
+      <div class="theme-switcher" role="radiogroup" aria-label="Режим оформлення для очей">
+        <button type="button" class="theme-btn" data-theme-set="dark" role="radio" aria-checked="true" title="Темна тема">
+          <span aria-hidden="true">🌙</span><span class="theme-label">Темна</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-set="light" role="radio" aria-checked="false" title="Світла тема">
+          <span aria-hidden="true">☀️</span><span class="theme-label">Світла</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-set="sepia" role="radio" aria-checked="false" title="М’який теплий режим для очей (сепія)">
+          <span aria-hidden="true">👁</span><span class="theme-label">Очі</span>
+        </button>
+      </div>
+
+      <span class="status-pill admin" id="adminStatusPill">● Режим автора</span>
+      <span class="status-pill deploy" id="deployStatusPill"></span>
+      <button type="button" class="btn admin-only" id="btnSyncRepo" title="Синхронізувати файли та папки з репозиторієм GitHub">🔄 Синхронізувати</button>
+      <button type="button" class="btn btn-primary admin-only" id="btnAddProject">+ Додати розробку</button>
+      <button type="button" class="btn" id="btnAuth">🔑 Вхід автора</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <button type="button" class="btn mobile-sidebar-toggle" id="btnToggleSidebar" aria-expanded="false" aria-controls="sidebarContent">
+      <span>📁 Папки та навігація</span>
+      <span id="sidebarToggleArrow" aria-hidden="true">▾</span>
+    </button>
+
+    <div class="sidebar-content" id="sidebarContent">
+      <div class="sidebar-section-title" style="margin-top:4px;">
+        <span>Навігація</span>
+      </div>
+      <ul class="folder-list" id="staticNavList"></ul>
+
+      <div class="sidebar-section-title" style="margin-top:16px;">
+        <span>Папки</span>
+        <button type="button" class="btn btn-sm admin-only" id="btnNewFolder" style="padding:2px 8px; font-size:11.5px;">+ Папка</button>
+      </div>
+      <ul class="folder-list" id="realFolderList"></ul>
+
+      <div class="admin-block">
+        <div class="sidebar-divider"></div>
+        <ul class="folder-list" id="trashNavList"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="main-header">
+      <div class="breadcrumb">
+        <span id="currentFolderTitle">🌐 Усі розробки</span>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="main-controls">
+        <label class="toggle-preview" title="Автоматично завантажувати до 4 живих міні-вікон одночасно для карток без фото">
+          <input type="checkbox" id="livePreviewToggle" />
+          Живі міні-вікна
+        </label>
+      </div>
+    </div>
+
+    <div class="banner banner-warning admin-block" id="legacyThumbBanner">
+      <span>⚡ У каталозі знайдено мініатюри у форматі Base64 (<span id="legacyThumbCount">0</span> шт.). Перенесення їх у папку <code>_thumbs/</code> прискорить завантаження сторінки та постійних посилань.</span>
+      <button type="button" class="btn btn-warning btn-sm" id="btnMigrateThumbs">Винести у _thumbs/</button>
+    </div>
+
+    <div class="banner banner-danger" id="trashBanner">
+      <span>🗑 Видалені розробки зберігаються в архіві на GitHub. Ви можете відновити їх у початкову папку або видалити остаточно.</span>
+      <button type="button" class="btn btn-danger btn-sm" id="btnEmptyTrash">Очистити кошик</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="searchInput" placeholder="Пошук за назвою, описом або файлом..." aria-label="Пошук розробок" />
+        <button type="button" class="search-clear" id="btnClearSearch" aria-label="Очистити пошук" title="Очистити пошук">&times;</button>
+      </div>
+      <select id="sortSelect" class="sort-select" aria-label="Сортування розробок">
+        <option value="newest">Спочатку новіші</option>
+        <option value="oldest">Спочатку старіші</option>
+        <option value="title_asc">За назвою (А → Я)</option>
+        <option value="title_desc">За назвою (Я → А)</option>
+      </select>
+    </div>
+
+    <div id="catalogGrid" class="grid"></div>
+  </main>
+</div>
+
+<!-- Модалка входу -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="authModalTitle">🔑 Вхід у режим автора</h2>
+      <button type="button" class="close-btn" data-close="authModal" aria-label="Закрити">&times;</button>
+    </div>
+    <div class="form-group">
+      <label for="tokenInput">GitHub Personal Access Token</label>
+      <input type="password" id="tokenInput" placeholder="github_pat_... або ghp_..." autocomplete="off" spellcheck="false" />
+      <label class="checkbox-label">
+        <input type="checkbox" id="rememberTokenCheckbox" />
+        Запам’ятати токен у цьому браузері (не вмикайте на шкільному чи чужому ПК)
+      </label>
+      <p class="hint">За замовчуванням токен зберігається лише до закриття вкладки (<code>sessionStorage</code>) для доступу до <b id="authRepoLabel">kyzykwork-afk/my3Dlab</b>.</p>
+      <details class="help-details">
+        <summary>Як створити безпечний Fine-grained токен</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+          <li>Оберіть термін дії (наприклад, 30–90 днів) і доступ лише до репозиторію <code>my3Dlab</code>.</li>
+          <li>У Repository permissions увімкніть лише <b>Contents: Read and write</b> (Metadata: Read-only).</li>
+        </ol>
+      </details>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger admin-only" id="btnLogout">Вийти</button>
+      <button type="button" class="btn" data-close="authModal">Скасувати</button>
+      <button type="button" class="btn btn-primary" id="btnSaveToken">Увійти</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка створення / перейменування папки -->
+<div class="modal-backdrop" id="folderModal" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="folderModalTitle">📁 Створити нову папку</h2>
+      <button type="button" class="close-btn" data-close="folderModal" aria-label="Закрити">&times;</button>
+    </div>
+    <input type="hidden" id="editFolderPath" />
+    <div class="form-group">
+      <label for="folderDisplayName">Назва папки (відображатиметься у вітрині)</label>
+      <input type="text" id="folderDisplayName" placeholder="Наприклад: 3D-лабораторії з біології" />
+    </div>
+    <div class="form-group" id="folderSlugGroup">
+      <label for="folderSlug">Системна назва папки на GitHub (латиниця)</label>
+      <input type="text" id="folderSlug" placeholder="biology_3d" />
+      <p class="hint">У репозиторії буде створено папку <code><span id="folderRepoPrefix">my3Dlab</span>/<span id="folderSlugPreview">...</span>/</code>.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" data-close="folderModal">Скасувати</button>
+      <button type="button" class="btn btn-primary" id="btnCreateFolder">Створити папку</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка додавання / редагування розробки -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="projectModalTitle">+ Додати нову розробку</h2>
+      <button type="button" class="close-btn" data-close="projectModal" aria-label="Закрити">&times;</button>
+    </div>
+    <input type="hidden" id="editProjectId" />
+
+    <div class="form-group">
+      <label>HTML-файл сторінки</label>
+      <div class="dropzone" id="htmlDropzone" tabindex="0" role="button" aria-label="Вибрати або перетягнути HTML-файл">
+        <div id="htmlFileLabel">Перетягніть <b>.html</b> файл сюди або натисніть для вибору</div>
+        <input type="file" id="htmlFileInput" accept=".html,.htm" style="display:none" />
+      </div>
+      <p class="hint" id="htmlFileHint">При додаванні назва й опис автоматично підтягнуться з <code>&lt;title&gt;</code> і <code>&lt;meta description&gt;</code>. Підтримуються файли до 95 МБ.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="projFolder">Папка в репозиторії</label>
+      <select id="projFolder"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="projFilename">Ім'я файлу (латиниця, без спецсимволів)</label>
+      <input type="text" id="projFilename" placeholder="napryklad_lab.html" />
+      <p class="hint" id="projFilenamePreview"></p>
+    </div>
+
+    <div class="form-group">
+      <label for="projTitle">Назва розробки</label>
+      <input type="text" id="projTitle" placeholder="Наприклад: Збірка ПК v4 PRO" />
+    </div>
+
+    <div class="form-group">
+      <label for="projDesc">Опис розробки</label>
+      <textarea id="projDesc" placeholder="Коротко опишіть призначення та можливості розробки..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Скріншот для мініатюри (необов'язково)</label>
+      <div class="dropzone" id="thumbDropzone" tabindex="0" role="button" aria-label="Вибрати, перетягнути або вставити скріншот">
+        <div>Перетягніть фото, клацніть для вибору або натисніть <b>Ctrl+V</b></div>
+        <input type="file" id="thumbFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" />
+        <img id="thumbPreview" class="thumb-preview" alt="Прев'ю мініатюри" />
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
+        <p class="hint">Зберігається окремим файлом у <code>_thumbs/</code> (оптимізується до 640×400 WebP/JPEG).</p>
+        <button type="button" class="btn btn-sm" id="btnClearThumb" style="display:none;">Прибрати фото</button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn" data-close="projectModal">Скасувати</button>
+      <button type="button" class="btn btn-success" id="btnPublish">🚀 Зберегти на GitHub</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка переміщення / копіювання -->
+<div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="transferModalTitle">📂 Перемістити розробку</h2>
+      <button type="button" class="close-btn" data-close="transferModal" aria-label="Закрити">&times;</button>
+    </div>
+    <input type="hidden" id="transferItemId" />
+    <input type="hidden" id="transferMode" />
+
+    <p id="transferInfo" style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;"></p>
+
+    <div class="form-group">
+      <label for="transferTargetFolder">Цільова папка на GitHub</label>
+      <select id="transferTargetFolder"></select>
+    </div>
+
+    <div class="form-group" id="transferNewNameGroup" style="display:none;">
+      <label for="transferNewTitle">Назва копії</label>
+      <input type="text" id="transferNewTitle" />
+      <label for="transferNewFilename" style="margin-top:10px;">Ім'я файлу копії</label>
+      <input type="text" id="transferNewFilename" />
+      <p class="hint" id="transferFilenamePreview"></p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn" data-close="transferModal">Скасувати</button>
+      <button type="button" class="btn btn-primary" id="btnConfirmTransfer">Виконати</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка результатів синхронізації -->
+<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="syncModalTitle">🔄 Результати синхронізації</h2>
+      <button type="button" class="close-btn" data-close="syncModal" aria-label="Закрити">&times;</button>
+    </div>
+    <div id="syncSummary" style="font-size:14px; display:flex; flex-direction:column; gap:10px;"></div>
+    <div id="syncMissingWrap" style="display:none; margin-top:14px;">
+      <p style="font-size:13px; color:var(--warning-text); font-weight:600;">Знайдено записи в каталозі, файлів яких немає на GitHub:</p>
+      <div class="sync-list" id="syncMissingList"></div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="syncPruneMissing" />
+        Видалити ці відсутні записи з <code>catalog.json</code>
+      </label>
+    </div>
+    <div id="syncEmptyFoldersWrap" style="display:none; margin-top:14px;">
+      <p style="font-size:13px; color:var(--text-muted); font-weight:600;">Папки в каталозі, яких уже немає в репозиторії:</p>
+      <div class="sync-list" id="syncEmptyFoldersList"></div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="syncPruneFolders" />
+        Прибрати ці порожні папки з <code>catalog.json</code>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" data-close="syncModal">Закрити</button>
+      <button type="button" class="btn btn-primary" id="btnApplySync">Зберегти зміни в каталозі</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка швидкого перегляду -->
+<div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+  <div class="modal modal-preview">
+    <div class="modal-header" style="margin-bottom:0;">
+      <h2 id="previewModalTitle" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Попередній перегляд</h2>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="previewModalCopyPermBtn">🔗 Постійне</button>
+        <button type="button" class="btn btn-sm" id="previewModalCopyDirectBtn">📋 Пряме</button>
+        <a id="previewModalLink" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer">↗ Відкрити</a>
+        <button type="button" class="close-btn" data-close="previewModal" aria-label="Закрити">&times;</button>
+      </div>
+    </div>
+    <iframe id="previewModalIframe" src="about:blank" sandbox="allow-scripts allow-forms allow-popups allow-downloads" referrerpolicy="no-referrer" title="Попередній перегляд розробки"></iframe>
+    <div class="preview-safety-note">
+      <span>🛡 Ізольований режим перегляду (захищає токен автора). Якщо сцені потрібне сховище браузера — відкрийте в новій вкладці.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Кастомне вікно підтвердження -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2 id="confirmModalTitle">Підтвердження</h2>
+      <button type="button" class="close-btn" id="confirmModalClose" aria-label="Закрити">&times;</button>
+    </div>
+    <p id="confirmModalMsg" style="font-size:14px; color:var(--text-secondary); white-space:pre-line; line-height:1.55;"></p>
+    <div class="modal-footer">
+      <button type="button" class="btn" id="confirmModalCancel">Скасувати</button>
+      <button type="button" class="btn btn-primary" id="confirmModalOk">Підтвердити</button>
+    </div>
+  </div>
+</div>
+
+<!-- Вікно ручного копіювання посилання (fallback) -->
+<div class="modal-backdrop" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2 id="linkModalTitle">Скопіюйте посилання</h2>
+      <button type="button" class="close-btn" data-close="linkModal" aria-label="Закрити">&times;</button>
+    </div>
+    <div class="form-group">
+      <label for="linkModalInput">Посилання</label>
+      <input type="text" id="linkModalInput" readonly />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" id="linkModalCopyBtn">Скопіювати</button>
+      <button type="button" class="btn" data-close="linkModal">Закрити</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // === КОНФІГУРАЦІЯ РЕПОЗИТОРІЮ ===
+  const CONFIG = {
+    owner: 'kyzykwork-afk',
+    repo: 'my3Dlab',
+    branch: 'main',
+    catalogFile: 'catalog.json',
+    trashFolder: '_trash',
+    thumbsFolder: '_thumbs',
+    fallbackBaseUrl: 'https://kyzykwork-afk.github.io/my3Dlab/'
+  };
+
+  const RESERVED_FOLDERS = new Set([CONFIG.trashFolder, CONFIG.thumbsFolder, '.github', '.git']);
+  const RESERVED_ROOT_FILES = new Set(['index.html', 'catalog.json', 'my3dlab.html']);
+  const MAX_LIVE_IFRAMES = 4;
+
+  const THEME_KEY = 'my3dlab_theme';
+  const TOKEN_KEY = 'my3dlab_gh_token';
+  const LIVE_PREVIEW_KEY = 'my3dlab_live_preview';
+  const SORT_KEY = 'my3dlab_sort';
+
+  function detectBaseUrl() {
+    try {
+      const { protocol, origin, pathname } = window.location;
+      if (protocol !== 'http:' && protocol !== 'https:') return CONFIG.fallbackBaseUrl;
+      const dir = pathname.endsWith('/') ? pathname : pathname.replace(/\/[^/]*$/, '/');
+      return origin + (dir.endsWith('/') ? dir : dir + '/');
+    } catch {
+      return CONFIG.fallbackBaseUrl;
+    }
+  }
+  const BASE_URL = detectBaseUrl();
+
+  // === СТАН ДОДАТКА ===
+  let db = {
+    version: 2,
+    folders: [], // { path, name }
+    items: []    // { id, title, path, folder, description, thumb, createdAt, updatedAt, trashed, originalPath, originalFolder, trashedAt }
+  };
+
+  let loadedCatalogSha = null;
+  let isAdmin = false;
+  let currentView = '__ALL__';
+  let currentSort = readPref(SORT_KEY, 'newest');
+  let livePreviewEnabled = readPref(LIVE_PREVIEW_KEY, '0') === '1';
+
+  let selectedHtmlFile = null;
+  let selectedThumbInfo = null; // { base64, ext, previewDataUrl }
+  let selectedThumbCleared = false;
+  let pendingSyncData = null;
+
+  const pendingThumbObjectUrls = new Map(); // repoPath -> dataURL (миттєвий показ до деплою Pages)
+  const activeLiveIframes = []; // LRU список карток з активними живими прев'ю
+  let deployPollTimer = null;
+  let searchDebounceTimer = null;
+  let cardIntersectionObserver = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  // === ЗБЕРІГАННЯ НАЛАШТУВАНЬ ===
+  function readPref(key, fallback) {
+    try {
+      const val = localStorage.getItem(key);
+      return val === null ? fallback : val;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writePref(key, val) {
+    try { localStorage.setItem(key, val); } catch {}
+  }
+
+  // === ТЕМИ (РЕЖИМИ ДЛЯ ОЧЕЙ) ===
+  function applyTheme(theme) {
+    const valid = (theme === 'dark' || theme === 'light' || theme === 'sepia') ? theme : 'dark';
+    document.documentElement.dataset.theme = valid;
+    writePref(THEME_KEY, valid);
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      btn.setAttribute('aria-checked', String(btn.dataset.themeSet === valid));
+    });
+  }
+
+  document.querySelectorAll('[data-theme-set]').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+  });
+
+  // === ТОКЕН (ПЕРЕВАЖНО sessionStorage) ===
+  function getToken() {
+    try {
+      return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function isTokenPersistent() {
+    try { return Boolean(localStorage.getItem(TOKEN_KEY)); } catch { return false; }
+  }
+
+  function saveToken(token, remember) {
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
+      if (remember) localStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.setItem(TOKEN_KEY, token);
+    } catch {}
+  }
+
+  function clearToken() {
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function setAdminUI(active) {
+    isAdmin = Boolean(active);
+    document.body.classList.toggle('is-admin', isAdmin);
+    $('btnAuth').textContent = isAdmin ? '⚙ Вхід автора' : '🔑 Вхід автора';
+    if (!isAdmin && currentView === '__TRASH__') {
+      currentView = '__ALL__';
+      updateUrlState();
+      renderAll();
+    }
+    updateLegacyThumbBanner();
+  }
+
+  // === ДОПОМІЖНІ ФУНКЦІЇ ===
+  function showToast(msg, type = '') {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 4600);
+  }
+
+  function setBusy(active, text = 'Виконуємо операцію на GitHub...') {
+    $('busyText').textContent = text;
+    $('busyOverlay').classList.toggle('active', active);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/`/g, '&#96;');
+  }
+
+  function encodeRepoPath(path) {
+    return String(path || '').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  }
+
+  function isSafeRepoPath(path) {
+    if (!path || typeof path !== 'string') return false;
+    if (path.startsWith('/') || path.includes('\\') || /[\u0000-\u001f]/.test(path)) return false;
+    const parts = path.split('/');
+    return parts.every(p => p && p !== '.' && p !== '..');
+  }
+
+  function buildDirectUrl(path) {
+    if (!isSafeRepoPath(path)) return BASE_URL;
+    return BASE_URL + encodeRepoPath(path);
+  }
+
+  function buildPermanentUrl(id) {
+    return BASE_URL + '?id=' + encodeURIComponent(id);
+  }
+
+  function sanitizeThumbUrl(thumb) {
+    if (!thumb || typeof thumb !== 'string') return '';
+    const trimmed = thumb.trim();
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)) {
+      return trimmed.replace(/\s+/g, '');
+    }
+    if (trimmed.startsWith('https://')) {
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:' ? parsed.href : '';
+      } catch {
+        return '';
+      }
+    }
+    // Відхиляємо будь-які інші схеми (javascript:, data:image/svg+xml, http: тощо)
+    if (/[:<>"'\s?#]/.test(trimmed)) return '';
+    if (isSafeRepoPath(trimmed)) {
+      if (pendingThumbObjectUrls.has(trimmed)) {
+        return pendingThumbObjectUrls.get(trimmed);
+      }
+      return buildDirectUrl(trimmed);
+    }
+    return '';
+  }
+
+  function getBaseName(path) {
+    const parts = String(path || '').split('/');
+    return parts[parts.length - 1] || '';
+  }
+
+  function getDirName(path) {
+    const parts = String(path || '').split('/');
+    if (parts.length <= 1) return '';
+    parts.pop();
+    return parts.join('/');
+  }
+
+  function joinPath(folder, filename) {
+    const f = String(folder || '').replace(/^\/+|\/+$/g, '');
+    const n = String(filename || '').replace(/^\/+/g, '');
+    return f ? `${f}/${n}` : n;
+  }
+
+  function utf8ToBase64(str) {
+    return uint8ToBase64(new TextEncoder().encode(str));
+  }
+
+  function uint8ToBase64(bytes) {
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUint8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function base64ToUtf8(b64) {
+    return new TextDecoder('utf-8').decode(base64ToUint8(b64));
+  }
+
+  function generateId() {
+    if (window.crypto && typeof crypto.randomUUID === 'function') {
+      return 'lab_' + crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+    }
+    const arr = new Uint8Array(6);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+    return 'lab_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function makeDeterministicId(seed) {
+    let h1 = 0xdeadbeef ^ seed.length;
+    let h2 = 0x41c6ce57 ^ seed.length;
+    for (let i = 0; i < seed.length; i++) {
+      const ch = seed.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 'lab_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(4, '0');
+  }
+
+  function translitSlug(name, allowDot = false) {
+    const map = {
+      'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ye','ж':'zh','з':'z',
+      'и':'y','і':'i','ї':'yi','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p',
+      'р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch',
+      'ь':'','ю':'yu','я':'ya','ы':'y','э':'e','ё':'yo','ъ':''
+    };
+    const regex = allowDot ? /[^a-z0-9._-]/g : /[^a-z0-9_-]/g;
+    return String(name || '')
+      .toLowerCase()
+      .split('')
+      .map(ch => map[ch] !== undefined ? map[ch] : ch)
+      .join('')
+      .replace(/\s+/g, '_')
+      .replace(regex, '')
+      .replace(/\.{2,}/g, '.')
+      .replace(/_+/g, '_')
+      .replace(/^[._-]+|[._-]+$/g, '');
+  }
+
+  function sanitizeHtmlFilename(raw) {
+    let clean = translitSlug(String(raw || '').replace(/\.html?$/i, ''), false);
+    if (!clean) return '';
+    return clean + '.html';
+  }
+
+  function isReservedFolder(path) {
+    const top = String(path || '').split('/')[0];
+    return RESERVED_FOLDERS.has(top);
+  }
+
+  function validateTargetHtmlPath(folder, rawFilename) {
+    const cleanFolder = String(folder || '').replace(/^\/+|\/+$/g, '');
+    if (cleanFolder && (!isSafeRepoPath(cleanFolder) || isReservedFolder(cleanFolder))) {
+      return { error: 'Обрана папка є системною або некоректною.' };
+    }
+    const cleanFile = sanitizeHtmlFilename(rawFilename);
+    if (!cleanFile) {
+      return { error: 'Вкажіть коректне ім’я файлу (літери або цифри).' };
+    }
+    const targetPath = joinPath(cleanFolder, cleanFile);
+    if (!isSafeRepoPath(targetPath) || isReservedFolder(targetPath)) {
+      return { error: 'Недопустимий шлях у репозиторії.' };
+    }
+    if (!cleanFolder && RESERVED_ROOT_FILES.has(cleanFile.toLowerCase())) {
+      return { error: `Файл «${cleanFile}» зарезервований системою.` };
+    }
+    return { folder: cleanFolder, filename: cleanFile, path: targetPath };
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch { return ''; }
+  }
+
+  function getFolderDisplayName(folderPath) {
+    if (!folderPath) return 'Корінь репозиторію';
+    const found = db.folders.find(f => f.path === folderPath);
+    return found ? found.name : folderPath;
+  }
+
+  function stripTrashPrefix(filename, itemId) {
+    if (itemId && filename.startsWith(itemId + '__')) {
+      return filename.slice((itemId + '__').length);
+    }
+    return filename.replace(/^lab_[a-z0-9]+__/i, '');
+  }
+
+  function isLegacyBase64Thumb(thumb) {
+    return typeof thumb === 'string' && thumb.startsWith('data:image/');
+  }
+
+  function isThumbFileUsedByOthers(thumbPath, excludeIds) {
+    if (!thumbPath || !thumbPath.startsWith(CONFIG.thumbsFolder + '/')) return false;
+    return db.items.some(i => !excludeIds.has(i.id) && i.thumb === thumbPath);
+  }
+
+  // === КАСТОМНІ МОДАЛКИ ПІДТВЕРДЖЕННЯ ТА КОПІЮВАННЯ ===
+  function customConfirm(title, message, okText = 'Підтвердити', isDanger = false) {
+    return new Promise((resolve) => {
+      $('confirmModalTitle').textContent = title;
+      $('confirmModalMsg').textContent = message;
+      const okBtn = $('confirmModalOk');
+      okBtn.textContent = okText;
+      okBtn.className = 'btn ' + (isDanger ? 'btn-danger' : 'btn-primary');
+
+      const cleanup = (result) => {
+        okBtn.onclick = null;
+        $('confirmModalCancel').onclick = null;
+        $('confirmModalClose').onclick = null;
+        $('confirmModal')._onEsc = null;
+        closeModal('confirmModal');
+        resolve(result);
+      };
+
+      okBtn.onclick = () => cleanup(true);
+      $('confirmModalCancel').onclick = () => cleanup(false);
+      $('confirmModalClose').onclick = () => cleanup(false);
+      $('confirmModal')._onEsc = () => cleanup(false);
+      openModal('confirmModal');
+    });
+  }
+
+  async function copyTextSafe(text, successMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg, 'success');
+        return;
+      }
+    } catch {}
+    $('linkModalInput').value = text;
+    openModal('linkModal');
+    setTimeout(() => { $('linkModalInput').focus(); $('linkModalInput').select(); }, 50);
+  }
+
+  $('linkModalCopyBtn').addEventListener('click', () => {
+    const inp = $('linkModalInput');
+    inp.select();
+    try {
+      document.execCommand('copy');
+      showToast('Посилання скопійовано!', 'success');
+      closeModal('linkModal');
+    } catch {
+      showToast('Виділіть і натисніть Ctrl+C.', 'warning');
+    }
+  });
+
+  // === URL СТАН (?folder=...&q=...) ===
+  function readInitialUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const folder = params.get('folder');
+    const q = params.get('q');
+    if (folder) currentView = folder;
+    if (q) $('searchInput').value = q;
+  }
+
+  function updateUrlState() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('id')) return;
+      if (currentView && currentView !== '__ALL__' && currentView !== '__TRASH__') {
+        url.searchParams.set('folder', currentView);
+      } else {
+        url.searchParams.delete('folder');
+      }
+      const q = $('searchInput').value.trim();
+      if (q) url.searchParams.set('q', q);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {}
+  }
+
+  // === GITHUB API & АТОМАРНІ КОМІТИ ===
+  async function ghRequest(endpoint, options = {}, overrideToken = null) {
+    const token = overrideToken !== null ? overrideToken : getToken();
+    const headers = {
+      'Accept': 'application/vnd.github+json',
+      ...(options.headers || {})
+    };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    const res = await fetch(`https://api.github.com${endpoint}`, { ...options, headers });
+    if (!res.ok) {
+      let errMsg = `HTTP ${res.status}`;
+      try {
+        const data = await res.json();
+        if (data && data.message) errMsg = data.message;
+      } catch {}
+      const err = new Error(errMsg);
+      err.status = res.status;
+      throw err;
+    }
+    return res.status === 204 ? null : res.json();
+  }
+
+  async function fetchRepoTree() {
+    const ref = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/ref/heads/${encodeURIComponent(CONFIG.branch)}`);
+    const commitSha = ref.object.sha;
+    const commit = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/commits/${commitSha}`);
+    const treeData = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${commit.tree.sha}?recursive=1`);
+    const tree = Array.isArray(treeData?.tree) ? treeData.tree : [];
+    const blobMap = new Map();
+    for (const node of tree) {
+      if (node.type === 'blob') blobMap.set(node.path, node.sha);
+    }
+    return { commitSha, baseTreeSha: commit.tree.sha, tree, blobMap };
+  }
+
+  async function getFileShaSafe(path) {
+    // Працює навіть для файлів > 1 МБ (лістинг батьківської папки містить SHA для всіх файлів)
+    const dir = getDirName(path);
+    const name = getBaseName(path);
+    try {
+      const endpoint = dir
+        ? `/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${encodeRepoPath(dir)}?ref=${encodeURIComponent(CONFIG.branch)}`
+        : `/repos/${CONFIG.owner}/${CONFIG.repo}/contents?ref=${encodeURIComponent(CONFIG.branch)}`;
+      const entries = await ghRequest(endpoint);
+      if (Array.isArray(entries)) {
+        const found = entries.find(e => e.name === name && e.type === 'file');
+        return found ? found.sha : null;
+      }
+    } catch (e) {
+      if (e.status === 404) return null;
+    }
+    try {
+      const { blobMap } = await fetchRepoTree();
+      return blobMap.get(path) || null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function getCatalogFromApi() {
+    const sha = await getFileShaSafe(CONFIG.catalogFile);
+    if (!sha) return null;
+    const blob = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/blobs/${sha}`);
+    const jsonStr = base64ToUtf8(blob.content || '');
+    return { data: JSON.parse(jsonStr), sha };
+  }
+
+  /**
+   * Атомарний коміт через Git Data API.
+   * operations: Array<
+   *   { type: 'put', path, contentBase64 }
+   *   | { type: 'link', path, sha }
+   *   | { type: 'delete', path }
+   * >
+   */
+  async function commitChangesAtomic(message, operations, { includeCatalog = true, expectedCatalogSha = loadedCatalogSha } = {}) {
+    const { commitSha, baseTreeSha, blobMap } = await fetchRepoTree();
+
+    if (includeCatalog && expectedCatalogSha) {
+      const remoteCatalogSha = blobMap.get(CONFIG.catalogFile) || null;
+      if (remoteCatalogSha && remoteCatalogSha !== expectedCatalogSha) {
+        const err = new Error('Каталог catalog.json було змінено в іншій вкладці або на іншому пристрої. Оновіть сторінку перед збереженням.');
+        err.code = 'CATALOG_CONFLICT';
+        throw err;
+      }
+    }
+
+    const treeEntries = [];
+    const ops = [...operations];
+    if (includeCatalog) {
+      ops.push({ type: 'put', path: CONFIG.catalogFile, contentBase64: utf8ToBase64(JSON.stringify(db, null, 2)) });
+    }
+
+    let nextCatalogSha = loadedCatalogSha;
+
+    for (const op of ops) {
+      if (op.type === 'put') {
+        const blob = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/blobs`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: op.contentBase64, encoding: 'base64' })
+        });
+        treeEntries.push({ path: op.path, mode: '100644', type: 'blob', sha: blob.sha });
+        if (op.path === CONFIG.catalogFile) nextCatalogSha = blob.sha;
+      } else if (op.type === 'link') {
+        if (!op.sha) throw new Error(`Файл не знайдено для переміщення/копіювання: ${op.path}`);
+        treeEntries.push({ path: op.path, mode: '100644', type: 'blob', sha: op.sha });
+      } else if (op.type === 'delete') {
+        if (blobMap.has(op.path)) {
+          treeEntries.push({ path: op.path, mode: '100644', type: 'blob', sha: null });
+        }
+      }
+    }
+
+    if (!treeEntries.length) return { blobMap };
+
+    const newTree = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+    });
+
+    const newCommit = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/commits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, tree: newTree.sha, parents: [commitSha] })
+    });
+
+    await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/refs/heads/${encodeURIComponent(CONFIG.branch)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+
+    if (includeCatalog) loadedCatalogSha = nextCatalogSha;
+    scheduleDeployStatusPoll();
+    return { commitSha: newCommit.sha, blobMap };
+  }
+
+  function scheduleDeployStatusPoll() {
+    if (!isAdmin) return;
+    clearTimeout(deployPollTimer);
+    const pill = $('deployStatusPill');
+    pill.textContent = '⏳ Публікується на Pages…';
+    pill.className = 'status-pill deploy show';
+
+    let attempts = 0;
+    const poll = async () => {
+      attempts++;
+      try {
+        const latest = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/pages/builds/latest`);
+        if (latest && latest.status === 'built') {
+          pill.textContent = '✅ Опубліковано';
+          pill.className = 'status-pill deploy live show';
+          deployPollTimer = setTimeout(() => pill.classList.remove('show'), 8000);
+          return;
+        }
+        if (latest && latest.status === 'errored') {
+          pill.textContent = '⚠ Помилка збірки Pages';
+          pill.className = 'status-pill deploy show';
+          return;
+        }
+      } catch {
+        pill.classList.remove('show');
+        return;
+      }
+      if (attempts < 12) {
+        deployPollTimer = setTimeout(poll, 7000);
+      } else {
+        pill.classList.remove('show');
+      }
+    };
+    deployPollTimer = setTimeout(poll, 4000);
+  }
+
+  // === МАРШРУТИЗАТОР ПОСТІЙНИХ ПОСИЛАНЬ (?id=...) ===
+  async function handlePermanentLinkRedirect() {
+    const params = new URLSearchParams(window.location.search);
+    const labId = params.get('id');
+    if (!labId) return false;
+
+    const splash = $('redirectSplash');
+    splash.classList.add('active');
+    $('redirectBackBtn').href = window.location.pathname || BASE_URL;
+
+    try {
+      await loadCatalogData(false);
+      const item = db.items.find(x => x.id === labId);
+      if (item && !item.trashed && isSafeRepoPath(item.path)) {
+        window.location.replace(buildDirectUrl(item.path));
+        return true;
+      }
+      $('redirectSpinner').style.display = 'none';
+      $('redirectTitle').textContent = item && item.trashed
+        ? 'Розробку переміщено в архів'
+        : 'Розробку не знайдено';
+      $('redirectMsg').textContent = item && item.trashed
+        ? 'Автор тимчасово прибрав цю сторінку до кошика. Перевірте каталог my3Dlab пізніше.'
+        : 'Посилання застаріло або розробку було видалено назавжди.';
+      $('redirectBackBtn').style.display = 'inline-flex';
+    } catch (e) {
+      $('redirectSpinner').style.display = 'none';
+      $('redirectTitle').textContent = 'Помилка завантаження';
+      $('redirectMsg').textContent = e.message;
+      $('redirectBackBtn').style.display = 'inline-flex';
+    }
+    return true;
+  }
+
+  // === ЗАВАНТАЖЕННЯ ТА НОРМАЛІЗАЦІЯ КАТАЛОГУ ===
+  function normalizeItem(x) {
+    const path = String(x?.path || x?.file || '');
+    const folder = x?.folder !== undefined ? String(x.folder || '') : getDirName(path);
+    return {
+      id: String(x?.id || makeDeterministicId(path)),
+      title: String(x?.title || getBaseName(path).replace(/\.html?$/i, '') || 'Без назви'),
+      path,
+      folder,
+      description: String(x?.description || ''),
+      thumb: typeof x?.thumb === 'string' ? x.thumb : '',
+      createdAt: String(x?.createdAt || new Date().toISOString()),
+      updatedAt: String(x?.updatedAt || x?.createdAt || ''),
+      trashed: Boolean(x?.trashed),
+      originalPath: String(x?.originalPath || ''),
+      originalFolder: String(x?.originalFolder || ''),
+      trashedAt: String(x?.trashedAt || '')
+    };
+  }
+
+  function normalizeCatalog(raw) {
+    if (Array.isArray(raw)) {
+      return {
+        version: 2,
+        folders: [],
+        items: raw.map(normalizeItem).filter(i => isSafeRepoPath(i.path))
+      };
+    }
+    const folders = Array.isArray(raw?.folders)
+      ? raw.folders
+          .filter(f => f && typeof f.path === 'string' && isSafeRepoPath(f.path) && !isReservedFolder(f.path))
+          .map(f => ({ path: f.path, name: String(f.name || f.path) }))
+      : [];
+    const items = Array.isArray(raw?.items)
+      ? raw.items.map(normalizeItem).filter(i => isSafeRepoPath(i.path))
+      : [];
+    return { version: 2, folders, items };
+  }
+
+  async function loadCatalogData(preferApi = isAdmin) {
+    // 1. Автор отримує найсвіжішу версію через API (оминає кеш CDN Pages)
+    if (preferApi && getToken()) {
+      try {
+        const res = await getCatalogFromApi();
+        if (res) {
+          db = normalizeCatalog(res.data);
+          loadedCatalogSha = res.sha;
+          return;
+        }
+      } catch (e) {
+        if (e.status === 401 || e.status === 403) {
+          clearToken();
+          setAdminUI(false);
+          showToast('Токен автора недійсний або прострочений. Увійдіть повторно.', 'warning');
+        }
+      }
+    }
+
+    // 2. Звичайний швидкий шлях через статичний catalog.json
+    let loadedFromFile = false;
+    try {
+      const res = await fetch(`./${CONFIG.catalogFile}?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const raw = await res.json();
+        db = normalizeCatalog(raw);
+        loadedFromFile = true;
+      }
+    } catch {}
+
+    // 3. Якщо catalog.json немає — безпечний fallback (не спамимо API на кожне завантаження)
+    if (!loadedFromFile) {
+      db = { version: 2, folders: [], items: [] };
+      const cacheKey = 'my3dlab_tree_fallback';
+      const cached = (() => {
+        try {
+          const s = sessionStorage.getItem(cacheKey);
+          if (!s) return null;
+          const obj = JSON.parse(s);
+          return (Date.now() - obj.ts < 5 * 60 * 1000) ? obj.tree : null;
+        } catch { return null; }
+      })();
+
+      try {
+        let tree = cached;
+        if (!tree) {
+          const data = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${encodeURIComponent(CONFIG.branch)}?recursive=1`);
+          tree = Array.isArray(data?.tree) ? data.tree : [];
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), tree })); } catch {}
+        }
+        discoverFromTree(tree, true);
+      } catch (e) {
+        if (e.status === 403) {
+          showToast('Не вдалося завантажити каталог (перевищено ліміт запитів GitHub API). Спробуйте пізніше.', 'error');
+        }
+      }
+    }
+  }
+
+  function discoverFromTree(tree, useDeterministicIds = false) {
+    let addedFolders = 0;
+    let addedItems = 0;
+
+    for (const node of tree) {
+      if (node.type === 'tree' && isSafeRepoPath(node.path) && !isReservedFolder(node.path)) {
+        if (!db.folders.some(f => f.path === node.path)) {
+          db.folders.push({ path: node.path, name: getBaseName(node.path) });
+          addedFolders++;
+        }
+      }
+    }
+
+    const htmlNodes = tree.filter(n =>
+      n.type === 'blob' &&
+      /\.html?$/i.test(n.path) &&
+      !RESERVED_ROOT_FILES.has(n.path.toLowerCase()) &&
+      !n.path.startsWith(CONFIG.thumbsFolder + '/') &&
+      !n.path.startsWith('.github/') &&
+      isSafeRepoPath(n.path)
+    );
+
+    const existingPaths = new Set(db.items.map(i => i.path));
+    for (const node of htmlNodes) {
+      if (existingPaths.has(node.path)) continue;
+      const isTrash = node.path.startsWith(CONFIG.trashFolder + '/');
+      const baseName = getBaseName(node.path);
+      const folder = isTrash ? '' : getDirName(node.path);
+      const cleanTitle = baseName
+        .replace(/^lab_[a-z0-9]+__/i, '')
+        .replace(/\.html?$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .trim();
+
+      db.items.push({
+        id: useDeterministicIds ? makeDeterministicId(node.path) : generateId(),
+        title: cleanTitle || baseName,
+        path: node.path,
+        folder,
+        description: '',
+        thumb: '',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        trashed: isTrash,
+        originalPath: isTrash ? baseName.replace(/^lab_[a-z0-9]+__/i, '') : '',
+        originalFolder: '',
+        trashedAt: isTrash ? new Date().toISOString() : ''
+      });
+      addedItems++;
+    }
+
+    return { addedItems, addedFolders };
+  }
+
+  // === БАНЕР МІГРАЦІЇ BASE64 МІНІАТЮР ===
+  function updateLegacyThumbBanner() {
+    const legacy = db.items.filter(i => isLegacyBase64Thumb(i.thumb));
+    const show = isAdmin && legacy.length > 0;
+    $('legacyThumbCount').textContent = String(legacy.length);
+    $('legacyThumbBanner').classList.toggle('show', show);
+  }
+
+  $('btnMigrateThumbs').addEventListener('click', async () => {
+    const legacy = db.items.filter(i => isLegacyBase64Thumb(i.thumb));
+    if (!legacy.length) return;
+    const ok = await customConfirm(
+      'Перенести мініатюри в _thumbs/',
+      `Буде перенесено ${legacy.length} мініатюр із catalog.json в окремі файли у папці _thumbs/ одним атомарним комітом.\nЦе значно зменшить розмір catalog.json і прискорить відкриття сторінки.`
+    );
+    if (!ok) return;
+
+    setBusy(true, 'Виносимо мініатюри в _thumbs/...');
+    try {
+      const ops = [];
+      for (const item of legacy) {
+        const match = item.thumb.match(/^data:image\/(jpeg|jpg|png|webp|gif);base64,(.+)$/i);
+        if (!match) continue;
+        const ext = match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase();
+        const thumbPath = joinPath(CONFIG.thumbsFolder, `${item.id}.${ext}`);
+        ops.push({ type: 'put', path: thumbPath, contentBase64: match[2].replace(/\s+/g, '') });
+        pendingThumbObjectUrls.set(thumbPath, item.thumb);
+        item.thumb = thumbPath;
+      }
+      await commitChangesAtomic(`Migrate ${ops.length} inline thumbnails to _thumbs/`, ops);
+      renderAll();
+      showToast(`Успішно перенесено ${ops.length} мініатюр у _thumbs/!`, 'success');
+    } catch (e) {
+      showToast('Помилка міграції: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  // === ВІДОБРАЖЕННЯ (UI) ===
+  function renderSidebar() {
+    const activeItems = db.items.filter(i => !i.trashed);
+    const rootItems = activeItems.filter(i => !i.folder);
+    const trashedItems = db.items.filter(i => i.trashed);
+
+    $('staticNavList').innerHTML = `
+      <li class="folder-item ${currentView === '__ALL__' ? 'active' : ''}">
+        <button type="button" class="folder-btn" data-view="__ALL__">
+          <span class="folder-left"><span aria-hidden="true">🌐</span><span class="folder-name">Усі розробки</span></span>
+          <span class="folder-count">${activeItems.length}</span>
+        </button>
+      </li>
+      <li class="folder-item ${currentView === '__ROOT__' ? 'active' : ''}">
+        <button type="button" class="folder-btn" data-view="__ROOT__">
+          <span class="folder-left"><span aria-hidden="true">🏠</span><span class="folder-name">Корінь репозиторію</span></span>
+          <span class="folder-count">${rootItems.length}</span>
+        </button>
+      </li>
+    `;
+
+    const sortedFolders = [...db.folders].sort((a, b) => a.path.localeCompare(b.path, 'uk'));
+    if (!sortedFolders.length) {
+      $('realFolderList').innerHTML = `<li style="padding:6px 10px; font-size:12.5px; color:var(--text-muted);">Папок поки немає</li>`;
+    } else {
+      $('realFolderList').innerHTML = sortedFolders.map(f => {
+        const depth = f.path.split('/').length - 1;
+        const count = activeItems.filter(i => i.folder === f.path || i.folder.startsWith(f.path + '/')).length;
+        const indentStyle = depth > 0 ? `style="padding-left:${Math.min(48, 10 + depth * 14)}px"` : '';
+        return `
+          <li class="folder-item ${currentView === f.path ? 'active' : ''}">
+            <button type="button" class="folder-btn" data-view="${escapeHtml(f.path)}" title="${escapeHtml(f.path)}" ${indentStyle}>
+              <span class="folder-left"><span aria-hidden="true">📁</span><span class="folder-name">${escapeHtml(f.name)}</span></span>
+              <span class="folder-count">${count}</span>
+            </button>
+            <span class="folder-actions">
+              <button type="button" class="folder-mini-btn" data-rename-folder="${escapeHtml(f.path)}" title="Перейменувати папку" aria-label="Перейменувати папку ${escapeHtml(f.name)}">✏️</button>
+              <button type="button" class="folder-mini-btn del" data-del-folder="${escapeHtml(f.path)}" title="Видалити папку" aria-label="Видалити папку ${escapeHtml(f.name)}">🗑</button>
+            </span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    $('trashNavList').innerHTML = `
+      <li class="folder-item trash-item ${currentView === '__TRASH__' ? 'active' : ''}">
+        <button type="button" class="folder-btn" data-view="__TRASH__">
+          <span class="folder-left"><span aria-hidden="true">🗑</span><span class="folder-name">Кошик</span></span>
+          <span class="folder-count">${trashedItems.length}</span>
+        </button>
+      </li>
+    `;
+
+    document.querySelectorAll('[data-view]').forEach(el => {
+      el.addEventListener('click', () => {
+        currentView = el.dataset.view;
+        $('sidebar').classList.remove('mobile-open');
+        $('btnToggleSidebar').setAttribute('aria-expanded', 'false');
+        $('sidebarToggleArrow').textContent = '▾';
+        updateUrlState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-rename-folder]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openRenameFolderModal(btn.dataset.renameFolder);
+      });
+    });
+
+    document.querySelectorAll('[data-del-folder]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleDeleteFolder(btn.dataset.delFolder);
+      });
+    });
+  }
+
+  // === УПРАВЛІННЯ ЖИВИМИ ПРЕВ'Ю (ЗАХИСТ ВІД ЛІМІТУ WEBGL) ===
+  const iframeResizeObserver = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const box = entry.target;
+      const iframe = box.querySelector('iframe');
+      if (iframe && box.clientWidth > 0) {
+        iframe.style.transform = `scale(${box.clientWidth / 1280})`;
+      }
+    }
+  });
+
+  function mountLiveIframe(box, url, title) {
+    if (box.querySelector('iframe')) return;
+    // Обмежуємо кількість одночасних WebGL-контекстів (LRU)
+    while (activeLiveIframes.length >= MAX_LIVE_IFRAMES) {
+      const oldest = activeLiveIframes.shift();
+      if (oldest && oldest !== box) unmountLiveIframe(oldest);
+    }
+
+    const placeholder = box.querySelector('.preview-placeholder');
+    if (placeholder) placeholder.style.display = 'none';
+
+    const iframe = document.createElement('iframe');
+    iframe.src = url;
+    iframe.title = title;
+    // БЕЗ allow-same-origin: ізольоване походження не може прочитати токен з parent
+    iframe.setAttribute('sandbox', 'allow-scripts');
+    iframe.setAttribute('referrerpolicy', 'no-referrer');
+    iframe.setAttribute('loading', 'lazy');
+    iframe.tabIndex = -1;
+    box.prepend(iframe);
+
+    if (box.clientWidth > 0) {
+      iframe.style.transform = `scale(${box.clientWidth / 1280})`;
+    }
+    activeLiveIframes.push(box);
+  }
+
+  function unmountLiveIframe(box) {
+    const iframe = box.querySelector('iframe');
+    if (iframe) {
+      iframe.src = 'about:blank';
+      iframe.remove();
+    }
+    const placeholder = box.querySelector('.preview-placeholder');
+    if (placeholder) placeholder.style.display = '';
+    const idx = activeLiveIframes.indexOf(box);
+    if (idx !== -1) activeLiveIframes.splice(idx, 1);
+  }
+
+  function resetObservers() {
+    iframeResizeObserver.disconnect();
+    if (cardIntersectionObserver) {
+      cardIntersectionObserver.disconnect();
+      cardIntersectionObserver = null;
+    }
+    activeLiveIframes.length = 0;
+  }
+
+  function setupLivePreviewObserver() {
+    if (!livePreviewEnabled || currentView === '__TRASH__') return;
+    if (!('IntersectionObserver' in window)) return;
+    cardIntersectionObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const box = entry.target;
+        if (entry.isIntersecting && !box.closest('.card').hidden) {
+          mountLiveIframe(box, box.dataset.liveUrl, box.dataset.liveTitle || 'Прев’ю');
+        } else if (!entry.isIntersecting && box.querySelector('iframe')) {
+          unmountLiveIframe(box);
+        }
+      }
+    }, { rootMargin: '120px 0px', threshold: 0.1 });
+
+    document.querySelectorAll('[data-live-url]').forEach(box => {
+      cardIntersectionObserver.observe(box);
+    });
+  }
+
+  function sortItems(items) {
+    const arr = [...items];
+    arr.sort((a, b) => {
+      if (currentSort === 'oldest') return (a.createdAt || '').localeCompare(b.createdAt || '');
+      if (currentSort === 'title_asc') return (a.title || '').localeCompare(b.title || '', 'uk');
+      if (currentSort === 'title_desc') return (b.title || '').localeCompare(a.title || '', 'uk');
+      return (b.createdAt || '').localeCompare(a.createdAt || '');
+    });
+    return arr;
+  }
+
+  function renderGrid() {
+    resetObservers();
+
+    const isTrash = currentView === '__TRASH__';
+    $('trashBanner').classList.toggle('show', isTrash);
+    updateLegacyThumbBanner();
+
+    if (currentView === '__ALL__') $('currentFolderTitle').textContent = '🌐 Усі розробки';
+    else if (currentView === '__ROOT__') $('currentFolderTitle').textContent = '🏠 Корінь репозиторію';
+    else if (isTrash) $('currentFolderTitle').textContent = '🗑 Кошик';
+    else $('currentFolderTitle').textContent = '📁 ' + getFolderDisplayName(currentView);
+
+    const viewItems = db.items.filter(item => {
+      if (isTrash) return item.trashed;
+      if (item.trashed) return false;
+      if (currentView === '__ROOT__') return !item.folder;
+      if (currentView !== '__ALL__') return item.folder === currentView || item.folder.startsWith(currentView + '/');
+      return true;
+    });
+
+    const list = sortItems(viewItems);
+    const grid = $('catalogGrid');
+
+    if (!list.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <p style="font-size:16px; font-weight:600; color:var(--text); margin-bottom:6px;">${isTrash ? 'Кошик порожній' : 'У цій папці поки немає розробок'}</p>
+          <p style="font-size:13.5px;">${isTrash ? 'Видалені файли з’являтимуться тут із можливістю відновлення.' : 'Натисніть «+ Додати розробку» або «🔄 Синхронізувати» у режимі автора.'}</p>
+        </div>`;
+      $('resultCount').textContent = '(0)';
+      return;
+    }
+
+    grid.innerHTML = list.map(item => {
+      const directUrl = buildDirectUrl(item.path);
+      const permUrl = buildPermanentUrl(item.id);
+      const safeThumb = sanitizeThumbUrl(item.thumb);
+      const hasThumb = Boolean(safeThumb);
+      const folderLabel = isTrash
+        ? `Було в: ${getFolderDisplayName(item.originalFolder)}`
+        : getFolderDisplayName(item.folder);
+
+      const searchText = `${item.title} ${item.description} ${item.path} ${folderLabel}`.toLowerCase();
+
+      const previewAttr = (!hasThumb && !isTrash)
+        ? `data-live-url="${escapeHtml(directUrl)}" data-live-title="${escapeHtml(item.title)}"`
+        : '';
+
+      const previewHtml = hasThumb
+        ? `<img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />`
+        : `<div class="preview-placeholder"><span style="font-size:30px;" aria-hidden="true">${isTrash ? '🗑' : '🖥️'}</span><span>${escapeHtml(getBaseName(item.path))}</span></div>`;
+
+      const overlayHtml = isTrash ? '' : `
+        <div class="preview-overlay">
+          <button type="button" class="btn btn-sm overlay-btn" data-quick-preview="${escapeHtml(item.id)}">👁 Перегляд</button>
+          ${!hasThumb ? `<button type="button" class="btn btn-sm overlay-btn" data-toggle-card-live="${escapeHtml(item.id)}" title="Завантажити живе прев'ю в цій картці">▶ Живе</button>` : ''}
+        </div>
+      `;
+
+      const actionsHtml = isTrash ? `
+        <button type="button" class="btn btn-success btn-sm btn-open" data-restore="${escapeHtml(item.id)}">♻️ Відновити</button>
+        <button type="button" class="btn btn-danger btn-sm" data-purge="${escapeHtml(item.id)}">❌ Назавжди</button>
+      ` : `
+        <a class="btn btn-primary btn-sm btn-open" href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer">↗ Відкрити</a>
+        <button type="button" class="btn btn-sm" data-copy-perm="${escapeHtml(permUrl)}" title="Скопіювати постійне посилання (не ламається при переміщенні файлу)" aria-label="Скопіювати постійне посилання">🔗 Лінк</button>
+        <button type="button" class="btn btn-icon admin-only" data-move="${escapeHtml(item.id)}" title="Перемістити в іншу папку" aria-label="Перемістити">📂</button>
+        <button type="button" class="btn btn-icon admin-only" data-copy-item="${escapeHtml(item.id)}" title="Копіювати (дублікат)" aria-label="Копіювати">📋</button>
+        <button type="button" class="btn btn-icon admin-only" data-edit="${escapeHtml(item.id)}" title="Редагувати опис або файл" aria-label="Редагувати">✏️</button>
+        <button type="button" class="btn btn-icon btn-danger admin-only" data-trash="${escapeHtml(item.id)}" title="Перемістити в кошик" aria-label="У кошик">🗑</button>
+      `;
+
+      return `
+        <article class="card" data-item-id="${escapeHtml(item.id)}" data-search-text="${escapeHtml(searchText)}">
+          <div class="preview-box" data-preview-box ${previewAttr}>
+            ${previewHtml}
+            ${overlayHtml}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge" title="${escapeHtml(folderLabel)}">📁 ${escapeHtml(folderLabel)}</span>
+              <span>${formatDate(isTrash ? item.trashedAt : (item.updatedAt || item.createdAt))}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <p class="card-desc">${escapeHtml(item.description || 'Без опису')}</p>
+            <div class="card-path" title="${escapeHtml(item.path)}">/${escapeHtml(item.path)}</div>
+            <div class="card-actions">${actionsHtml}</div>
+          </div>
+        </article>
+      `;
+    }).join('') + `
+      <div class="empty-state" id="emptyFilterState" style="display:none;">
+        <p style="font-size:16px; font-weight:600; color:var(--text); margin-bottom:6px;">Нічого не знайдено</p>
+        <p style="font-size:13.5px;">Спробуйте змінити пошуковий запит або очистити фільтр.</p>
+      </div>
+    `;
+
+    grid.querySelectorAll('[data-preview-box]').forEach(box => iframeResizeObserver.observe(box));
+
+    grid.querySelectorAll('[data-copy-perm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        copyTextSafe(btn.dataset.copyPerm, 'Постійне посилання скопійовано!');
+      });
+    });
+
+    grid.querySelectorAll('[data-toggle-card-live]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('[data-preview-box]');
+        if (!box) return;
+        if (box.querySelector('iframe')) {
+          unmountLiveIframe(box);
+          btn.textContent = '▶ Живе';
+        } else {
+          mountLiveIframe(box, box.dataset.liveUrl, box.dataset.liveTitle || 'Прев’ю');
+          btn.textContent = '⏹ Стоп';
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-quick-preview]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = db.items.find(x => x.id === btn.dataset.quickPreview);
+        if (!item) return;
+        const directUrl = buildDirectUrl(item.path);
+        const permUrl = buildPermanentUrl(item.id);
+        $('previewModalTitle').textContent = item.title;
+        $('previewModalLink').href = directUrl;
+        $('previewModalIframe').src = directUrl;
+        $('previewModalCopyPermBtn').onclick = () => copyTextSafe(permUrl, 'Постійне посилання скопійовано!');
+        $('previewModalCopyDirectBtn').onclick = () => copyTextSafe(directUrl, 'Пряме посилання скопійовано!');
+        openModal('previewModal');
+      });
+    });
+
+    grid.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openEditModal(b.dataset.edit)));
+    grid.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => openTransferModal(b.dataset.move, 'move')));
+    grid.querySelectorAll('[data-copy-item]').forEach(b => b.addEventListener('click', () => openTransferModal(b.dataset.copyItem, 'copy')));
+    grid.querySelectorAll('[data-trash]').forEach(b => b.addEventListener('click', () => handleMoveToTrash(b.dataset.trash)));
+    grid.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', () => handleRestoreFromTrash(b.dataset.restore)));
+    grid.querySelectorAll('[data-purge]').forEach(b => b.addEventListener('click', () => handlePermanentDelete(b.dataset.purge)));
+
+    applySearchFilter();
+    setupLivePreviewObserver();
+  }
+
+  // Миттєва фільтрація БЕЗ знищення та перезавантаження live iframes
+  function applySearchFilter() {
+    const q = $('searchInput').value.trim().toLowerCase();
+    $('btnClearSearch').classList.toggle('show', q.length > 0);
+    const cards = document.querySelectorAll('#catalogGrid .card');
+    if (!cards.length) return;
+
+    let visible = 0;
+    cards.forEach(card => {
+      const match = !q || (card.dataset.searchText || '').includes(q);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+
+    const empty = $('emptyFilterState');
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+    $('resultCount').textContent = q ? `(${visible} з ${cards.length})` : `(${cards.length})`;
+  }
+
+  function renderAll() {
+    renderSidebar();
+    renderGrid();
+  }
+
+  function populateFolderSelect(selectEl, selectedPath = '') {
+    const sorted = [...db.folders].sort((a, b) => a.path.localeCompare(b.path, 'uk'));
+    selectEl.innerHTML = [
+      `<option value="">🏠 Корінь репозиторію</option>`,
+      ...sorted.map(f => `<option value="${escapeHtml(f.path)}">📁 ${escapeHtml(f.name)} (${escapeHtml(f.path)}/)</option>`)
+    ].join('');
+    selectEl.value = selectedPath || '';
+  }
+
+  // === МОДАЛЬНІ ВІКНА ТА ESC ===
+  function openModal(id) {
+    $(id).classList.add('open');
+  }
+
+  function closeModal(id) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.remove('open');
+    if (id === 'previewModal') $('previewModalIframe').src = 'about:blank';
+  }
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach(bg => {
+    bg.addEventListener('click', (e) => {
+      if (e.target !== bg) return;
+      if (typeof bg._onEsc === 'function') bg._onEsc();
+      else closeModal(bg.id);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+    if (!openModals.length) return;
+    const top = openModals[openModals.length - 1];
+    if (typeof top._onEsc === 'function') top._onEsc();
+    else closeModal(top.id);
+  });
+
+  // === АВТОРИЗАЦІЯ ===
+  $('btnAuth').addEventListener('click', () => {
+    $('authRepoLabel').textContent = `${CONFIG.owner}/${CONFIG.repo}`;
+    $('tokenInput').value = getToken();
+    $('rememberTokenCheckbox').checked = isTokenPersistent();
+    openModal('authModal');
+  });
+
+  $('btnSaveToken').addEventListener('click', async () => {
+    const token = $('tokenInput').value.trim();
+    const remember = $('rememberTokenCheckbox').checked;
+    if (!token) return showToast('Вставте GitHub токен', 'error');
+
+    const btn = $('btnSaveToken');
+    btn.disabled = true;
+    btn.textContent = 'Перевірка...';
+    try {
+      // Перевіряємо токен ДО запису у сховище браузера
+      const repoInfo = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}`, {}, token);
+      if (!repoInfo.permissions || !repoInfo.permissions.push) {
+        throw new Error('Токен не має прав на запис (Contents: Read and write) у цей репозиторій.');
+      }
+      saveToken(token, remember);
+      setAdminUI(true);
+      await loadCatalogData(true);
+      renderAll();
+      closeModal('authModal');
+      showToast('Успішний вхід у режим автора!', 'success');
+    } catch (e) {
+      showToast('Помилка входу: ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Увійти';
+    }
+  });
+
+  $('btnLogout').addEventListener('click', () => {
+    clearToken();
+    loadedCatalogSha = null;
+    setAdminUI(false);
+    closeModal('authModal');
+    showToast('Ви вийшли з режиму автора.');
+  });
+
+  // === СИНХРОНІЗАЦІЯ З АУДИТОМ ===
+  $('btnSyncRepo').addEventListener('click', async () => {
+    setBusy(true, 'Скануємо репозиторій GitHub...');
+    try {
+      const { tree, blobMap } = await fetchRepoTree();
+      const { addedItems, addedFolders } = discoverFromTree(tree, false);
+
+      // Знаходимо "мертві" записи, файли яких зникли напряму на GitHub
+      const missingItems = db.items.filter(i => !blobMap.has(i.path));
+      const treeDirs = new Set(tree.filter(n => n.type === 'tree').map(n => n.path));
+      const missingFolders = db.folders.filter(f =>
+        !treeDirs.has(f.path) &&
+        !db.items.some(i => !i.trashed && (i.folder === f.path || i.folder.startsWith(f.path + '/')))
+      );
+
+      pendingSyncData = { addedItems, addedFolders, missingItems, missingFolders };
+
+      $('syncSummary').innerHTML = `
+        <div>• Знайдено нових файлів: <b>${addedItems}</b></div>
+        <div>• Знайдено нових папок: <b>${addedFolders}</b></div>
+        <div>• Відсутніх у репозиторії записів: <b>${missingItems.length}</b></div>
+        <div>• Порожніх відсутніх папок: <b>${missingFolders.length}</b></div>
+      `;
+
+      $('syncMissingWrap').style.display = missingItems.length ? 'block' : 'none';
+      $('syncPruneMissing').checked = false;
+      $('syncMissingList').innerHTML = missingItems.map(i => `<div>• ${escapeHtml(i.title)} (${escapeHtml(i.path)})</div>`).join('');
+
+      $('syncEmptyFoldersWrap').style.display = missingFolders.length ? 'block' : 'none';
+      $('syncPruneFolders').checked = false;
+      $('syncEmptyFoldersList').innerHTML = missingFolders.map(f => `<div>• ${escapeHtml(f.name)} (${escapeHtml(f.path)}/)</div>`).join('');
+
+      const nothingToSave = !addedItems && !addedFolders && !missingItems.length && !missingFolders.length;
+      $('btnApplySync').style.display = nothingToSave ? 'none' : 'inline-flex';
+
+      openModal('syncModal');
+    } catch (e) {
+      showToast('Помилка синхронізації: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  $('btnApplySync').addEventListener('click', async () => {
+    if (!pendingSyncData) return;
+    const pruneMissing = $('syncPruneMissing').checked;
+    const pruneFolders = $('syncPruneFolders').checked;
+    let removedItems = 0;
+    let removedFolders = 0;
+
+    if (pruneMissing && pendingSyncData.missingItems.length) {
+      const missingIds = new Set(pendingSyncData.missingItems.map(i => i.id));
+      removedItems = missingIds.size;
+      db.items = db.items.filter(i => !missingIds.has(i.id));
+    }
+    if (pruneFolders && pendingSyncData.missingFolders.length) {
+      const missingPaths = new Set(pendingSyncData.missingFolders.map(f => f.path));
+      removedFolders = missingPaths.size;
+      db.folders = db.folders.filter(f => !missingPaths.has(f.path));
+      if (missingPaths.has(currentView)) currentView = '__ALL__';
+    }
+
+    setBusy(true, 'Зберігаємо оновлений каталог...');
+    try {
+      await commitChangesAtomic(
+        `Sync catalog (+${pendingSyncData.addedItems} items, -${removedItems} missing, +${pendingSyncData.addedFolders}/-${removedFolders} folders)`,
+        []
+      );
+      closeModal('syncModal');
+      renderAll();
+      showToast('Каталог синхронізовано з GitHub!', 'success');
+    } catch (e) {
+      showToast('Помилка збереження каталогу: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+      pendingSyncData = null;
+    }
+  });
+
+  // === СТВОРЕННЯ, ПЕРЕЙМЕНУВАННЯ ТА ВИДАЛЕННЯ ПАПОК ===
+  $('btnNewFolder').addEventListener('click', () => {
+    $('editFolderPath').value = '';
+    $('folderModalTitle').textContent = '📁 Створити нову папку';
+    $('folderSlugGroup').style.display = 'block';
+    $('btnCreateFolder').textContent = 'Створити папку';
+    $('folderDisplayName').value = '';
+    $('folderSlug').value = '';
+    $('folderRepoPrefix').textContent = CONFIG.repo;
+    $('folderSlugPreview').textContent = '...';
+    openModal('folderModal');
+  });
+
+  function openRenameFolderModal(folderPath) {
+    const folder = db.folders.find(f => f.path === folderPath);
+    if (!folder) return;
+    $('editFolderPath').value = folderPath;
+    $('folderModalTitle').textContent = '✏️ Перейменувати папку';
+    $('folderSlugGroup').style.display = 'none';
+    $('btnCreateFolder').textContent = 'Зберегти назву';
+    $('folderDisplayName').value = folder.name;
+    openModal('folderModal');
+  }
+
+  $('folderDisplayName').addEventListener('input', () => {
+    if ($('editFolderPath').value) return;
+    const slug = translitSlug($('folderDisplayName').value, false);
+    $('folderSlug').value = slug;
+    $('folderSlugPreview').textContent = slug || '...';
+  });
+
+  $('folderSlug').addEventListener('input', () => {
+    const clean = translitSlug($('folderSlug').value, false);
+    $('folderSlugPreview').textContent = clean || '...';
+  });
+
+  $('btnCreateFolder').addEventListener('click', async () => {
+    const editPath = $('editFolderPath').value;
+    const name = $('folderDisplayName').value.trim();
+    if (!name) return showToast('Введіть назву папки', 'error');
+
+    if (editPath) {
+      const folder = db.folders.find(f => f.path === editPath);
+      if (!folder) return;
+      folder.name = name;
+      setBusy(true, 'Зберігаємо нову назву папки...');
+      try {
+        await commitChangesAtomic(`Rename folder display name: ${editPath}`, []);
+        renderAll();
+        closeModal('folderModal');
+        showToast('Назву папки оновлено!', 'success');
+      } catch (e) {
+        showToast('Помилка: ' + e.message, 'error');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    const slug = translitSlug($('folderSlug').value.trim() || name, false);
+    if (!slug) return showToast('Введіть коректну системну назву папки', 'error');
+    if (isReservedFolder(slug)) return showToast(`Назва «${slug}» зарезервована системою`, 'error');
+    if (db.folders.some(f => f.path === slug)) return showToast('Така папка вже існує', 'error');
+
+    setBusy(true, `Створюємо папку ${slug}/ на GitHub...`);
+    try {
+      db.folders.push({ path: slug, name });
+      await commitChangesAtomic(`Create folder: ${slug}`, [
+        { type: 'put', path: joinPath(slug, '.gitkeep'), contentBase64: '' }
+      ]);
+      currentView = slug;
+      updateUrlState();
+      renderAll();
+      closeModal('folderModal');
+      showToast(`Папку «${name}» створено на GitHub!`, 'success');
+    } catch (e) {
+      db.folders = db.folders.filter(f => f.path !== slug);
+      showToast('Помилка створення папки: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  async function handleDeleteFolder(folderPath) {
+    const folder = db.folders.find(f => f.path === folderPath);
+    const affectedFolders = db.folders.filter(f => f.path === folderPath || f.path.startsWith(folderPath + '/'));
+    const itemsInFolder = db.items.filter(i => !i.trashed && (i.folder === folderPath || i.folder.startsWith(folderPath + '/')));
+
+    const msg = itemsInFolder.length
+      ? `Видалити папку «${folder?.name || folderPath}»${affectedFolders.length > 1 ? ' разом із підпапками' : ''}?\nУсі ${itemsInFolder.length} розробок у ній будуть атомарно переміщені в Кошик із можливістю відновлення.`
+      : `Видалити порожню папку «${folder?.name || folderPath}» з GitHub?`;
+
+    const ok = await customConfirm('Видалити папку?', msg, 'Видалити', true);
+    if (!ok) return;
+
+    setBusy(true, `Видаляємо папку ${folderPath}/ одним комітом...`);
+    try {
+      const { blobMap } = await fetchRepoTree();
+      const ops = [];
+      const nowIso = new Date().toISOString();
+
+      for (const item of itemsInFolder) {
+        const trashPath = joinPath(CONFIG.trashFolder, `${item.id}__${getBaseName(item.path)}`);
+        const oldSha = blobMap.get(item.path);
+        if (oldSha) {
+          ops.push({ type: 'link', path: trashPath, sha: oldSha });
+          ops.push({ type: 'delete', path: item.path });
+        }
+        item.originalPath = item.path;
+        item.originalFolder = item.folder;
+        item.path = trashPath;
+        item.folder = '';
+        item.trashed = true;
+        item.trashedAt = nowIso;
+      }
+
+      for (const af of affectedFolders) {
+        ops.push({ type: 'delete', path: joinPath(af.path, '.gitkeep') });
+      }
+
+      const removedSet = new Set(affectedFolders.map(f => f.path));
+      db.folders = db.folders.filter(f => !removedSet.has(f.path));
+
+      await commitChangesAtomic(`Delete folder: ${folderPath}`, ops);
+      if (removedSet.has(currentView)) currentView = '__ALL__';
+      updateUrlState();
+      renderAll();
+      showToast('Папку видалено, файли збережено в Кошику.', 'success');
+    } catch (e) {
+      await loadCatalogData(true);
+      renderAll();
+      showToast('Помилка видалення папки: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // === ДОДАВАННЯ / РЕДАГУВАННЯ РОЗРОБКИ ===
+  function resetProjectForm() {
+    $('editProjectId').value = '';
+    $('projectModalTitle').textContent = '+ Додати нову розробку';
+    selectedHtmlFile = null;
+    selectedThumbInfo = null;
+    selectedThumbCleared = false;
+    $('htmlFileInput').value = '';
+    $('htmlFileLabel').innerHTML = 'Перетягніть <b>.html</b> файл сюди або натисніть для вибору';
+    $('projFilename').value = '';
+    $('projFilenamePreview').textContent = '';
+    $('projTitle').value = '';
+    $('projDesc').value = '';
+    $('thumbPreview').style.display = 'none';
+    $('thumbPreview').src = '';
+    $('btnClearThumb').style.display = 'none';
+    $('thumbFileInput').value = '';
+    const defaultFolder = (currentView !== '__ALL__' && currentView !== '__ROOT__' && currentView !== '__TRASH__') ? currentView : '';
+    populateFolderSelect($('projFolder'), defaultFolder);
+  }
+
+  $('btnAddProject').addEventListener('click', () => {
+    resetProjectForm();
+    openModal('projectModal');
+  });
+
+  function openEditModal(id) {
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+    resetProjectForm();
+    $('editProjectId').value = item.id;
+    $('projectModalTitle').textContent = '✏️ Редагувати розробку';
+    populateFolderSelect($('projFolder'), item.folder);
+    $('projFilename').value = getBaseName(item.path);
+    updateFilenamePreview($('projFolder').value, $('projFilename').value, $('projFilenamePreview'));
+    $('projTitle').value = item.title || '';
+    $('projDesc').value = item.description || '';
+    const safeThumb = sanitizeThumbUrl(item.thumb);
+    if (safeThumb) {
+      $('thumbPreview').src = safeThumb;
+      $('thumbPreview').style.display = 'inline-block';
+      $('btnClearThumb').style.display = 'inline-flex';
+    }
+    openModal('projectModal');
+  }
+
+  function updateFilenamePreview(folder, rawName, el) {
+    if (!rawName.trim()) { el.textContent = ''; return; }
+    const res = validateTargetHtmlPath(folder, rawName);
+    if (res.error) {
+      el.textContent = '⚠ ' + res.error;
+      el.className = 'hint warn';
+    } else {
+      el.textContent = `Шлях у репозиторії: ${res.path}`;
+      el.className = 'hint';
+    }
+  }
+
+  $('projFilename').addEventListener('input', () => updateFilenamePreview($('projFolder').value, $('projFilename').value, $('projFilenamePreview')));
+  $('projFolder').addEventListener('change', () => updateFilenamePreview($('projFolder').value, $('projFilename').value, $('projFilenamePreview')));
+  $('transferNewFilename').addEventListener('input', () => updateFilenamePreview($('transferTargetFolder').value, $('transferNewFilename').value, $('transferFilenamePreview')));
+  $('transferTargetFolder').addEventListener('change', () => {
+    if ($('transferMode').value === 'copy') {
+      updateFilenamePreview($('transferTargetFolder').value, $('transferNewFilename').value, $('transferFilenamePreview'));
+    }
+  });
+
+  // HTML dropzone (миша, drag&drop, клавіатура)
+  function bindDropzone(zone, input, onFile) {
+    zone.addEventListener('click', () => input.click());
+    zone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+    });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
+    });
+    input.addEventListener('change', e => {
+      if (e.target.files[0]) onFile(e.target.files[0]);
+    });
+  }
+
+  bindDropzone($('htmlDropzone'), $('htmlFileInput'), handleHtmlFileSelect);
+  bindDropzone($('thumbDropzone'), $('thumbFileInput'), processThumbFile);
+
+  document.addEventListener('paste', (e) => {
+    if (!$('projectModal').classList.contains('open')) return;
+    for (const item of (e.clipboardData?.items || [])) {
+      if (item.type.startsWith('image/')) {
+        const f = item.getAsFile();
+        if (f) processThumbFile(f);
+        break;
+      }
+    }
+  });
+
+  async function handleHtmlFileSelect(file) {
+    if (!/\.html?$/i.test(file.name)) return showToast('Оберіть файл .html або .htm', 'error');
+    const sizeMb = file.size / (1024 * 1024);
+    if (sizeMb > 95) {
+      return showToast('Файл перевищує ліміт GitHub (95 МБ). Винесіть 3D-ресурси окремо.', 'error');
+    }
+
+    selectedHtmlFile = file;
+    const sizeLabel = sizeMb >= 1 ? `${sizeMb.toFixed(2)} МБ` : `${(file.size / 1024).toFixed(1)} КБ`;
+    $('htmlFileLabel').innerHTML = `✅ Обрано: <b>${escapeHtml(file.name)}</b> (${sizeLabel})`;
+    if (sizeMb > 25) {
+      showToast('Великий файл (> 25 МБ). Завантаження на GitHub може тривати довше.', 'warning');
+    }
+
+    if (!$('editProjectId').value) {
+      $('projFilename').value = sanitizeHtmlFilename(file.name);
+      updateFilenamePreview($('projFolder').value, $('projFilename').value, $('projFilenamePreview'));
+
+      // Безпечне автовилучення <title> та <meta name="description"> (DOMParser не виконує скрипти)
+      try {
+        const headSlice = await file.slice(0, 64 * 1024).text();
+        const doc = new DOMParser().parseFromString(headSlice, 'text/html');
+        const extractedTitle = (doc.querySelector('title')?.textContent || '').trim();
+        const extractedDesc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
+        if (!$('projTitle').value) {
+          $('projTitle').value = extractedTitle || file.name.replace(/\.html?$/i, '').replace(/[_-]+/g, ' ').trim();
+        }
+        if (!$('projDesc').value && extractedDesc) {
+          $('projDesc').value = extractedDesc;
+        }
+      } catch {
+        if (!$('projTitle').value) {
+          $('projTitle').value = file.name.replace(/\.html?$/i, '').replace(/[_-]+/g, ' ').trim();
+        }
+      }
+    }
+  }
+
+  function processThumbFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      return showToast('Оберіть файл зображення (PNG, JPEG, WebP або GIF).', 'error');
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      return showToast('Зображення завелике (макс. 15 МБ).', 'error');
+    }
+    const reader = new FileReader();
+    reader.onerror = () => showToast('Не вдалося прочитати зображення.', 'error');
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => showToast('Файл зображення пошкоджено або не підтримується.', 'error');
+      img.onload = () => {
+        const scale = Math.min(1, 640 / img.width, 400 / img.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+
+        // Перевіряємо підтримку компактного WebP, інакше JPEG на білому тлі (щоб PNG без фону не ставали чорними)
+        const probe = document.createElement('canvas');
+        probe.width = 1;
+        probe.height = 1;
+        const supportsWebp = probe.toDataURL('image/webp').startsWith('data:image/webp');
+        let dataUrl;
+        let ext;
+        if (supportsWebp) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          dataUrl = canvas.toDataURL('image/webp', 0.80);
+          ext = 'webp';
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          dataUrl = canvas.toDataURL('image/jpeg', 0.80);
+          ext = 'jpg';
+        }
+
+        const comma = dataUrl.indexOf(',');
+        selectedThumbInfo = {
+          base64: dataUrl.slice(comma + 1),
+          ext,
+          previewDataUrl: dataUrl
+        };
+        selectedThumbCleared = false;
+        $('thumbPreview').src = dataUrl;
+        $('thumbPreview').style.display = 'inline-block';
+        $('btnClearThumb').style.display = 'inline-flex';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  $('btnClearThumb').addEventListener('click', () => {
+    selectedThumbInfo = null;
+    selectedThumbCleared = true;
+    $('thumbPreview').style.display = 'none';
+    $('thumbPreview').src = '';
+    $('btnClearThumb').style.display = 'none';
+    $('thumbFileInput').value = '';
+  });
+
+  // Збереження розробки (атомарний коміт + захист від перезапису)
+  $('btnPublish').addEventListener('click', async () => {
+    const editId = $('editProjectId').value;
+    const rawFolder = $('projFolder').value;
+    const rawFilename = $('projFilename').value.trim();
+    const title = $('projTitle').value.trim();
+    const description = $('projDesc').value.trim();
+
+    if (!title) return showToast('Введіть назву розробки', 'error');
+    const validated = validateTargetHtmlPath(rawFolder, rawFilename);
+    if (validated.error) return showToast(validated.error, 'error');
+    if (!editId && !selectedHtmlFile) return showToast('Оберіть HTML-файл для завантаження', 'error');
+
+    const { folder: targetFolder, path: targetPath } = validated;
+
+    setBusy(true, 'Перевіряємо шлях у репозиторії...');
+    try {
+      const existingItem = editId ? db.items.find(x => x.id === editId) : null;
+      if (editId && !existingItem) throw new Error('Картку не знайдено');
+
+      const { blobMap } = await fetchRepoTree();
+      const targetExistsOnRepo = blobMap.has(targetPath);
+      const isSameAsEdited = existingItem && existingItem.path === targetPath;
+
+      if (targetExistsOnRepo && !isSameAsEdited) {
+        setBusy(false);
+        const overwrite = await customConfirm(
+          'Файл уже існує',
+          `У репозиторії вже є файл «${targetPath}».\nПерезаписати його?`,
+          'Перезаписати',
+          true
+        );
+        if (!overwrite) return;
+        setBusy(true, 'Зберігаємо розробку на GitHub...');
+      } else {
+        setBusy(true, 'Зберігаємо розробку на GitHub...');
+      }
+
+      const itemId = existingItem ? existingItem.id : generateId();
+      const ops = [];
+      const nowIso = new Date().toISOString();
+
+      // 1. HTML файл
+      if (selectedHtmlFile) {
+        const b64 = uint8ToBase64(new Uint8Array(await selectedHtmlFile.arrayBuffer()));
+        ops.push({ type: 'put', path: targetPath, contentBase64: b64 });
+        if (existingItem && existingItem.path !== targetPath) {
+          ops.push({ type: 'delete', path: existingItem.path });
+        }
+      } else if (existingItem && existingItem.path !== targetPath) {
+        const oldSha = blobMap.get(existingItem.path);
+        if (oldSha) {
+          ops.push({ type: 'link', path: targetPath, sha: oldSha });
+          ops.push({ type: 'delete', path: existingItem.path });
+        }
+      }
+
+      // 2. Мініатюра у _thumbs/
+      let newThumbValue = existingItem ? existingItem.thumb : '';
+      const oldThumb = existingItem ? existingItem.thumb : '';
+
+      if (selectedThumbInfo) {
+        const thumbPath = joinPath(CONFIG.thumbsFolder, `${itemId}.${selectedThumbInfo.ext}`);
+        ops.push({ type: 'put', path: thumbPath, contentBase64: selectedThumbInfo.base64 });
+        pendingThumbObjectUrls.set(thumbPath, selectedThumbInfo.previewDataUrl);
+        if (oldThumb && oldThumb !== thumbPath && !isThumbFileUsedByOthers(oldThumb, new Set([itemId]))) {
+          ops.push({ type: 'delete', path: oldThumb });
+        }
+        newThumbValue = thumbPath;
+      } else if (selectedThumbCleared) {
+        if (oldThumb && !isThumbFileUsedByOthers(oldThumb, new Set([itemId]))) {
+          ops.push({ type: 'delete', path: oldThumb });
+        }
+        newThumbValue = '';
+      }
+
+      // 3. Оновлення catalog.json в одному коміті
+      if (existingItem) {
+        existingItem.title = title;
+        existingItem.path = targetPath;
+        existingItem.folder = targetFolder;
+        existingItem.description = description;
+        existingItem.thumb = newThumbValue;
+        existingItem.updatedAt = nowIso;
+      } else {
+        db.items.unshift({
+          id: itemId,
+          title,
+          path: targetPath,
+          folder: targetFolder,
+          description,
+          thumb: newThumbValue,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          trashed: false,
+          originalPath: '',
+          originalFolder: '',
+          trashedAt: ''
+        });
+      }
+
+      await commitChangesAtomic(editId ? `Update lab: ${targetPath}` : `Add lab: ${targetPath}`, ops);
+      renderAll();
+      closeModal('projectModal');
+      showToast('Збережено одним комітом! GitHub Pages оновиться найближчим часом.', 'success');
+    } catch (e) {
+      if (e.code === 'CATALOG_CONFLICT') {
+        showToast(e.message, 'warning');
+      } else {
+        showToast('Помилка збереження: ' + e.message, 'error');
+      }
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  // === ПЕРЕМІЩЕННЯ ТА КОПІЮВАННЯ МІЖ ПАПКАМИ ===
+  function openTransferModal(id, mode) {
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+    $('transferItemId').value = id;
+    $('transferMode').value = mode;
+    populateFolderSelect($('transferTargetFolder'), item.folder);
+    $('transferFilenamePreview').textContent = '';
+
+    if (mode === 'move') {
+      $('transferModalTitle').textContent = '📂 Перемістити в іншу папку';
+      $('transferInfo').innerHTML = `Файл <b>${escapeHtml(item.path)}</b> буде миттєво переміщено одним комітом. Постійне посилання (<code>?id=${escapeHtml(item.id)}</code>) залишиться робочим.`;
+      $('transferNewNameGroup').style.display = 'none';
+      $('btnConfirmTransfer').textContent = 'Перемістити';
+    } else {
+      $('transferModalTitle').textContent = '📋 Копіювати розробку';
+      $('transferInfo').innerHTML = `Буде створено копію файлу <b>${escapeHtml(item.path)}</b> у вибраній папці (без повторного завантаження великих файлів).`;
+      $('transferNewNameGroup').style.display = 'block';
+      $('transferNewTitle').value = item.title + ' (копія)';
+      const base = getBaseName(item.path).replace(/\.html?$/i, '');
+      $('transferNewFilename').value = `${base}_copy.html`;
+      updateFilenamePreview($('transferTargetFolder').value, $('transferNewFilename').value, $('transferFilenamePreview'));
+      $('btnConfirmTransfer').textContent = 'Створити копію';
+    }
+    openModal('transferModal');
+  }
+
+  $('btnConfirmTransfer').addEventListener('click', async () => {
+    const id = $('transferItemId').value;
+    const mode = $('transferMode').value;
+    const targetFolder = $('transferTargetFolder').value;
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+
+    if (mode === 'move') {
+      const newPath = joinPath(targetFolder, getBaseName(item.path));
+      if (newPath === item.path) { closeModal('transferModal'); return; }
+      if (!isSafeRepoPath(newPath) || isReservedFolder(newPath)) {
+        return showToast('Недопустимий цільовий шлях.', 'error');
+      }
+
+      setBusy(true, `Переміщуємо у ${targetFolder || 'корінь'}...`);
+      try {
+        const { blobMap } = await fetchRepoTree();
+        if (blobMap.has(newPath)) {
+          setBusy(false);
+          const overwrite = await customConfirm('Файл уже існує', `У папці призначення вже є файл «${newPath}».\nПерезаписати його?`, 'Перезаписати', true);
+          if (!overwrite) return;
+          setBusy(true, 'Переміщуємо файл...');
+        }
+        const oldSha = blobMap.get(item.path);
+        if (!oldSha) throw new Error(`Файл не знайдено на GitHub: ${item.path}`);
+
+        await commitChangesAtomic(`Move ${item.path} -> ${newPath}`, [
+          { type: 'link', path: newPath, sha: oldSha },
+          { type: 'delete', path: item.path }
+        ]);
+        item.path = newPath;
+        item.folder = targetFolder;
+        item.updatedAt = new Date().toISOString();
+        renderAll();
+        closeModal('transferModal');
+        showToast('Файл переміщено! Постійне посилання продовжує працювати.', 'success');
+      } catch (e) {
+        showToast('Помилка переміщення: ' + e.message, 'error');
+      } finally {
+        setBusy(false);
+      }
+    } else {
+      const newTitle = $('transferNewTitle').value.trim() || (item.title + ' (копія)');
+      const validated = validateTargetHtmlPath(targetFolder, $('transferNewFilename').value.trim());
+      if (validated.error) return showToast(validated.error, 'error');
+      const newPath = validated.path;
+      if (newPath === item.path) return showToast('Ім’я файлу збігається з оригіналом', 'error');
+
+      setBusy(true, `Створюємо копію у ${newPath}...`);
+      try {
+        const { blobMap } = await fetchRepoTree();
+        if (blobMap.has(newPath)) {
+          setBusy(false);
+          const overwrite = await customConfirm('Файл уже існує', `У репозиторії вже є файл «${newPath}».\nПерезаписати його копією?`, 'Перезаписати', true);
+          if (!overwrite) return;
+          setBusy(true, 'Створюємо копію...');
+        }
+
+        const srcSha = blobMap.get(item.path);
+        if (!srcSha) throw new Error(`Оригінальний файл не знайдено: ${item.path}`);
+
+        const newId = generateId();
+        const ops = [{ type: 'link', path: newPath, sha: srcSha }];
+        let newThumb = item.thumb || '';
+
+        // Копіюємо файл мініатюри, щоб видалення оригіналу не зламало копію
+        if (item.thumb && item.thumb.startsWith(CONFIG.thumbsFolder + '/') && blobMap.has(item.thumb)) {
+          const ext = item.thumb.split('.').pop() || 'jpg';
+          const copiedThumbPath = joinPath(CONFIG.thumbsFolder, `${newId}.${ext}`);
+          ops.push({ type: 'link', path: copiedThumbPath, sha: blobMap.get(item.thumb) });
+          if (pendingThumbObjectUrls.has(item.thumb)) {
+            pendingThumbObjectUrls.set(copiedThumbPath, pendingThumbObjectUrls.get(item.thumb));
+          }
+          newThumb = copiedThumbPath;
+        }
+
+        const nowIso = new Date().toISOString();
+        db.items.unshift({
+          id: newId,
+          title: newTitle,
+          path: newPath,
+          folder: validated.folder,
+          description: item.description || '',
+          thumb: newThumb,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          trashed: false,
+          originalPath: '',
+          originalFolder: '',
+          trashedAt: ''
+        });
+
+        await commitChangesAtomic(`Copy ${item.path} -> ${newPath}`, ops);
+        renderAll();
+        closeModal('transferModal');
+        showToast('Копію створено одним комітом!', 'success');
+      } catch (e) {
+        await loadCatalogData(true);
+        renderAll();
+        showToast('Помилка копіювання: ' + e.message, 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+  });
+
+  // === КОШИК ТА ВІДНОВЛЕННЯ ===
+  async function handleMoveToTrash(id) {
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+    const ok = await customConfirm(
+      'Перемістити в кошик?',
+      `Перемістити «${item.title}» у кошик?\nФайл можна буде відновити пізніше.`,
+      'У кошик',
+      true
+    );
+    if (!ok) return;
+
+    const trashPath = joinPath(CONFIG.trashFolder, `${item.id}__${getBaseName(item.path)}`);
+    setBusy(true, 'Переміщуємо у кошик...');
+    try {
+      const { blobMap } = await fetchRepoTree();
+      const oldSha = blobMap.get(item.path);
+      const ops = oldSha
+        ? [{ type: 'link', path: trashPath, sha: oldSha }, { type: 'delete', path: item.path }]
+        : [];
+      const prev = { ...item };
+      item.originalPath = item.path;
+      item.originalFolder = item.folder;
+      item.path = trashPath;
+      item.folder = '';
+      item.trashed = true;
+      item.trashedAt = new Date().toISOString();
+      try {
+        await commitChangesAtomic(`Move to trash: ${prev.path}`, ops);
+      } catch (e) {
+        Object.assign(item, prev);
+        throw e;
+      }
+      renderAll();
+      showToast('Переміщено у кошик.', 'success');
+    } catch (e) {
+      showToast('Помилка переміщення в кошик: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleRestoreFromTrash(id) {
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+
+    const restoreFolder = (item.originalFolder && !isReservedFolder(item.originalFolder)) ? item.originalFolder : '';
+    const rawFile = getBaseName(item.originalPath || item.path);
+    const restoreFile = stripTrashPrefix(rawFile, item.id);
+    const restorePath = joinPath(restoreFolder, restoreFile);
+
+    setBusy(true, `Відновлюємо «${item.title}»...`);
+    try {
+      const { blobMap } = await fetchRepoTree();
+      if (blobMap.has(restorePath)) {
+        setBusy(false);
+        const overwrite = await customConfirm('Файл уже існує', `На шляху «${restorePath}» уже є файл.\nПерезаписати його відновленою версією?`, 'Перезаписати', true);
+        if (!overwrite) return;
+        setBusy(true, 'Відновлюємо файл...');
+      }
+      const trashSha = blobMap.get(item.path);
+      if (!trashSha) throw new Error('Файл не знайдено у кошику на GitHub.');
+
+      const ops = [
+        { type: 'link', path: restorePath, sha: trashSha },
+        { type: 'delete', path: item.path }
+      ];
+      if (restoreFolder && !db.folders.some(f => f.path === restoreFolder)) {
+        db.folders.push({ path: restoreFolder, name: getBaseName(restoreFolder) });
+      }
+      item.path = restorePath;
+      item.folder = restoreFolder;
+      item.trashed = false;
+      item.originalPath = '';
+      item.originalFolder = '';
+      item.trashedAt = '';
+      item.updatedAt = new Date().toISOString();
+
+      await commitChangesAtomic(`Restore from trash: ${restorePath}`, ops);
+      renderAll();
+      showToast('Розробку відновлено!', 'success');
+    } catch (e) {
+      await loadCatalogData(true);
+      renderAll();
+      showToast('Помилка відновлення: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handlePermanentDelete(id) {
+    const item = db.items.find(x => x.id === id);
+    if (!item) return;
+    const ok = await customConfirm(
+      'Видалити назавжди?',
+      `Остаточно видалити «${item.title}» з репозиторію GitHub?\nЦю дію неможливо скасувати.`,
+      'Видалити назавжди',
+      true
+    );
+    if (!ok) return;
+
+    setBusy(true, 'Видаляємо файл назавжди...');
+    try {
+      const ops = [{ type: 'delete', path: item.path }];
+      if (item.thumb && !isThumbFileUsedByOthers(item.thumb, new Set([id]))) {
+        ops.push({ type: 'delete', path: item.thumb });
+      }
+      db.items = db.items.filter(x => x.id !== id);
+      await commitChangesAtomic(`Permanently delete: ${item.path}`, ops);
+      renderAll();
+      showToast('Файл остаточно видалено з GitHub.', 'success');
+    } catch (e) {
+      await loadCatalogData(true);
+      renderAll();
+      showToast('Помилка видалення: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  $('btnEmptyTrash').addEventListener('click', async () => {
+    const trashed = db.items.filter(i => i.trashed);
+    if (!trashed.length) return;
+    const ok = await customConfirm(
+      'Очистити кошик?',
+      `Остаточно видалити всі ${trashed.length} файлів із кошика одним комітом?\nЦю дію неможливо скасувати.`,
+      'Очистити кошик',
+      true
+    );
+    if (!ok) return;
+
+    setBusy(true, 'Очищуємо кошик...');
+    try {
+      const trashedIds = new Set(trashed.map(i => i.id));
+      const ops = [];
+      for (const item of trashed) {
+        ops.push({ type: 'delete', path: item.path });
+        if (item.thumb && !isThumbFileUsedByOthers(item.thumb, trashedIds)) {
+          ops.push({ type: 'delete', path: item.thumb });
+        }
+      }
+      db.items = db.items.filter(i => !i.trashed);
+      await commitChangesAtomic(`Empty trash (${trashed.length} items)`, ops);
+      renderAll();
+      showToast('Кошик очищено одним комітом!', 'success');
+    } catch (e) {
+      await loadCatalogData(true);
+      renderAll();
+      showToast('Помилка очищення кошика: ' + e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  // === ІНШІ ОБРОБНИКИ ПОДІЙ ===
+  $('brandHome').addEventListener('click', () => {
+    currentView = '__ALL__';
+    updateUrlState();
+    renderAll();
+  });
+
+  $('searchInput').addEventListener('input', () => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      applySearchFilter();
+      updateUrlState();
+    }, 120);
+  });
+
+  $('btnClearSearch').addEventListener('click', () => {
+    $('searchInput').value = '';
+    applySearchFilter();
+    updateUrlState();
+    $('searchInput').focus();
+  });
+
+  $('sortSelect').addEventListener('change', (e) => {
+    currentSort = e.target.value;
+    writePref(SORT_KEY, currentSort);
+    renderGrid();
+  });
+
+  $('livePreviewToggle').addEventListener('change', (e) => {
+    livePreviewEnabled = e.target.checked;
+    writePref(LIVE_PREVIEW_KEY, livePreviewEnabled ? '1' : '0');
+    renderGrid();
+  });
+
+  $('btnToggleSidebar').addEventListener('click', () => {
+    const open = $('sidebar').classList.toggle('mobile-open');
+    $('btnToggleSidebar').setAttribute('aria-expanded', String(open));
+    $('sidebarToggleArrow').textContent = open ? '▴' : '▾';
+  });
+
+  // === СТАРТ ДОДАТКА ===
+  (async function init() {
+    applyTheme(document.documentElement.dataset.theme || 'dark');
+    $('livePreviewToggle').checked = livePreviewEnabled;
+    $('sortSelect').value = currentSort;
+
+    const redirected = await handlePermanentLinkRedirect();
+    if (redirected) return;
+
+    readInitialUrlState();
+
+    // Перевіряємо збережений токен перед увімкненням режиму автора
+    const savedToken = getToken();
+    if (savedToken) {
+      try {
+        const repoInfo = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}`, {}, savedToken);
+        if (repoInfo.permissions && repoInfo.permissions.push) {
+          setAdminUI(true);
+        } else {
+          clearToken();
+          setAdminUI(false);
+        }
+      } catch (e) {
+        if (e.status === 401 || e.status === 403) {
+          clearToken();
+          setAdminUI(false);
+          showToast('Сесія автора закінчилась — увійдіть повторно.', 'warning');
+        } else {
+          // Тимчасово немає мережі — не скидаємо токен
+          setAdminUI(true);
+        }
+      }
+    }
+
+    $('catalogGrid').innerHTML = '<div class="empty-state">Завантаження каталогу my3Dlab...</div>';
+    await loadCatalogData(isAdmin);
+
+    if (currentView !== '__ALL__' && currentView !== '__ROOT__' && currentView !== '__TRASH__' && !db.folders.some(f => f.path === currentView)) {
+      currentView = '__ALL__';
+    }
+    renderAll();
+  })();
+})();
+</script>
+</body>
+</html>
