@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>my3Dlab — Вітрина та менеджер інтерактивних розробок</title>
-  <meta name="description" content="Каталог і менеджер інтерактивних 3D-лабораторій та освітніх HTML-розробок my3Dlab на GitHub Pages." />
+  <title>my3Dlab — Вітрина інтерактивних розробок</title>
+  <meta name="description" content="Інтерактивні 3D-сцени, навчальні лабораторії та симуляції." />
   <meta property="og:title" content="my3Dlab — Вітрина інтерактивних розробок" />
-  <meta property="og:description" content="Інтерактивні 3D-сцени, навчальні лабораторії та симуляції з постійними посиланнями для учнів." />
+  <meta property="og:description" content="Інтерактивні 3D-сцени, навчальні лабораторії та симуляції." />
   <meta property="og:type" content="website" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none';" />
@@ -1102,6 +1102,48 @@
     .admin-block { display: none !important; }
     body.is-admin .admin-block { display: block !important; }
     body.is-admin .status-pill.admin { display: inline-flex; }
+
+    /* Ледь помітна іконка входу для відвідувачів */
+    .auth-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      opacity: 0.22;
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .auth-ghost-btn:hover,
+    .auth-ghost-btn:focus-visible {
+      opacity: 0.72;
+      color: var(--text);
+      background: var(--bg-elevated);
+    }
+    body.is-admin .auth-ghost-btn {
+      width: auto;
+      height: auto;
+      padding: 8px 14px;
+      opacity: 1;
+      border-color: var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    body.is-admin .auth-ghost-btn:hover {
+      background: var(--bg-elevated-hover);
+      border-color: var(--border-strong);
+    }
+
+    body:not(.is-admin) .card-path { display: none; }
   </style>
 </head>
 <body>
@@ -1116,7 +1158,7 @@
 
 <div id="busyOverlay" role="status" aria-live="polite">
   <div class="spinner"></div>
-  <div id="busyText">Виконуємо операцію на GitHub...</div>
+  <div id="busyText">Завантаження...</div>
 </div>
 
 <header>
@@ -1125,7 +1167,7 @@
       <div class="brand-icon" aria-hidden="true">3D</div>
       <div>
         <h1>my3Dlab</h1>
-        <p>Вітрина та менеджер інтерактивних розробок</p>
+        <p>Вітрина інтерактивних розробок</p>
       </div>
     </button>
 
@@ -1137,7 +1179,7 @@
         <button type="button" class="theme-btn" data-theme-set="light" role="radio" aria-checked="false" title="Світла тема">
           <span aria-hidden="true">☀️</span><span class="theme-label">Світла</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-set="sepia" role="radio" aria-checked="false" title="М’який теплий режим для очей (сепія)">
+        <button type="button" class="theme-btn" data-theme-set="sepia" role="radio" aria-checked="false" title="М’який теплий режим для очей">
           <span aria-hidden="true">👁</span><span class="theme-label">Очі</span>
         </button>
       </div>
@@ -1146,7 +1188,12 @@
       <span class="status-pill deploy" id="deployStatusPill"></span>
       <button type="button" class="btn admin-only" id="btnSyncRepo" title="Синхронізувати файли та папки з репозиторієм GitHub">🔄 Синхронізувати</button>
       <button type="button" class="btn btn-primary admin-only" id="btnAddProject">+ Додати розробку</button>
-      <button type="button" class="btn" id="btnAuth">🔑 Вхід автора</button>
+      <button type="button" class="auth-ghost-btn" id="btnAuth" aria-label="Доступ">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
@@ -1154,7 +1201,7 @@
 <div class="app-layout">
   <aside class="sidebar" id="sidebar">
     <button type="button" class="btn mobile-sidebar-toggle" id="btnToggleSidebar" aria-expanded="false" aria-controls="sidebarContent">
-      <span>📁 Папки та навігація</span>
+      <span>📁 Розділи</span>
       <span id="sidebarToggleArrow" aria-hidden="true">▾</span>
     </button>
 
@@ -1165,7 +1212,7 @@
       <ul class="folder-list" id="staticNavList"></ul>
 
       <div class="sidebar-section-title" style="margin-top:16px;">
-        <span>Папки</span>
+        <span>Розділи</span>
         <button type="button" class="btn btn-sm admin-only" id="btnNewFolder" style="padding:2px 8px; font-size:11.5px;">+ Папка</button>
       </div>
       <ul class="folder-list" id="realFolderList"></ul>
@@ -1184,7 +1231,7 @@
         <span class="result-count" id="resultCount"></span>
       </div>
       <div class="main-controls">
-        <label class="toggle-preview" title="Автоматично завантажувати до 4 живих міні-вікон одночасно для карток без фото">
+        <label class="toggle-preview" title="Увімкнути живі міні-вікна">
           <input type="checkbox" id="livePreviewToggle" />
           Живі міні-вікна
         </label>
@@ -1204,7 +1251,7 @@
     <div class="toolbar">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input type="text" id="searchInput" placeholder="Пошук за назвою, описом або файлом..." aria-label="Пошук розробок" />
+        <input type="text" id="searchInput" placeholder="Пошук за назвою або описом..." aria-label="Пошук розробок" />
         <button type="button" class="search-clear" id="btnClearSearch" aria-label="Очистити пошук" title="Очистити пошук">&times;</button>
       </div>
       <select id="sortSelect" class="sort-select" aria-label="Сортування розробок">
@@ -1221,27 +1268,18 @@
 
 <!-- Модалка входу -->
 <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-  <div class="modal">
+  <div class="modal modal-sm">
     <div class="modal-header">
-      <h2 id="authModalTitle">🔑 Вхід у режим автора</h2>
+      <h2 id="authModalTitle">Вхід</h2>
       <button type="button" class="close-btn" data-close="authModal" aria-label="Закрити">&times;</button>
     </div>
     <div class="form-group">
-      <label for="tokenInput">GitHub Personal Access Token</label>
-      <input type="password" id="tokenInput" placeholder="github_pat_... або ghp_..." autocomplete="off" spellcheck="false" />
+      <label for="tokenInput">Ключ доступу</label>
+      <input type="password" id="tokenInput" placeholder="••••••••" autocomplete="off" spellcheck="false" />
       <label class="checkbox-label">
         <input type="checkbox" id="rememberTokenCheckbox" />
-        Запам’ятати токен у цьому браузері (не вмикайте на шкільному чи чужому ПК)
+        Запам’ятати в цьому браузері
       </label>
-      <p class="hint">За замовчуванням токен зберігається лише до закриття вкладки (<code>sessionStorage</code>) для доступу до <b id="authRepoLabel">kyzykwork-afk/my3Dlab</b>.</p>
-      <details class="help-details">
-        <summary>Як створити безпечний Fine-grained токен</summary>
-        <ol>
-          <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
-          <li>Оберіть термін дії (наприклад, 30–90 днів) і доступ лише до репозиторію <code>my3Dlab</code>.</li>
-          <li>У Repository permissions увімкніть лише <b>Contents: Read and write</b> (Metadata: Read-only).</li>
-        </ol>
-      </details>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-danger admin-only" id="btnLogout">Вийти</button>
@@ -1403,15 +1441,15 @@
     <div class="modal-header" style="margin-bottom:0;">
       <h2 id="previewModalTitle" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Попередній перегляд</h2>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="previewModalCopyPermBtn">🔗 Постійне</button>
-        <button type="button" class="btn btn-sm" id="previewModalCopyDirectBtn">📋 Пряме</button>
+        <button type="button" class="btn btn-sm" id="previewModalCopyPermBtn">🔗 Посилання</button>
+        <button type="button" class="btn btn-sm admin-only" id="previewModalCopyDirectBtn">📋 Пряме</button>
         <a id="previewModalLink" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer">↗ Відкрити</a>
         <button type="button" class="close-btn" data-close="previewModal" aria-label="Закрити">&times;</button>
       </div>
     </div>
     <iframe id="previewModalIframe" src="about:blank" sandbox="allow-scripts allow-forms allow-popups allow-downloads" referrerpolicy="no-referrer" title="Попередній перегляд розробки"></iframe>
     <div class="preview-safety-note">
-      <span>🛡 Ізольований режим перегляду (захищає токен автора). Якщо сцені потрібне сховище браузера — відкрийте в новій вкладці.</span>
+      <span>Якщо сторінка відображається некоректно — натисніть «↗ Відкрити».</span>
     </div>
   </div>
 </div>
@@ -1570,10 +1608,21 @@
     } catch {}
   }
 
+  const LOCK_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
   function setAdminUI(active) {
     isAdmin = Boolean(active);
     document.body.classList.toggle('is-admin', isAdmin);
-    $('btnAuth').textContent = isAdmin ? '⚙ Вхід автора' : '🔑 Вхід автора';
+    const authBtn = $('btnAuth');
+    if (isAdmin) {
+      authBtn.textContent = '⚙ Керування';
+      authBtn.setAttribute('aria-label', 'Керування доступом');
+      authBtn.setAttribute('title', 'Керування доступом');
+    } else {
+      authBtn.innerHTML = LOCK_ICON_SVG;
+      authBtn.setAttribute('aria-label', 'Доступ');
+      authBtn.removeAttribute('title');
+    }
     if (!isAdmin && currentView === '__TRASH__') {
       currentView = '__ALL__';
       updateUrlState();
@@ -1591,7 +1640,7 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 4600);
   }
 
-  function setBusy(active, text = 'Виконуємо операцію на GitHub...') {
+  function setBusy(active, text = 'Завантаження...') {
     $('busyText').textContent = text;
     $('busyOverlay').classList.toggle('active', active);
   }
@@ -1774,7 +1823,7 @@
   }
 
   function getFolderDisplayName(folderPath) {
-    if (!folderPath) return 'Корінь репозиторію';
+    if (!folderPath) return 'Загальні';
     const found = db.folders.find(f => f.path === folderPath);
     return found ? found.name : folderPath;
   }
@@ -2066,16 +2115,16 @@
       }
       $('redirectSpinner').style.display = 'none';
       $('redirectTitle').textContent = item && item.trashed
-        ? 'Розробку переміщено в архів'
-        : 'Розробку не знайдено';
+        ? 'Сторінка тимчасово недоступна'
+        : 'Матеріал не знайдено';
       $('redirectMsg').textContent = item && item.trashed
-        ? 'Автор тимчасово прибрав цю сторінку до кошика. Перевірте каталог my3Dlab пізніше.'
-        : 'Посилання застаріло або розробку було видалено назавжди.';
+        ? 'Перевірте каталог пізніше.'
+        : 'Посилання застаріло або матеріал більше не доступний.';
       $('redirectBackBtn').style.display = 'inline-flex';
-    } catch (e) {
+    } catch {
       $('redirectSpinner').style.display = 'none';
       $('redirectTitle').textContent = 'Помилка завантаження';
-      $('redirectMsg').textContent = e.message;
+      $('redirectMsg').textContent = 'Не вдалося завантажити сторінку. Спробуйте пізніше.';
       $('redirectBackBtn').style.display = 'inline-flex';
     }
     return true;
@@ -2134,7 +2183,7 @@
         if (e.status === 401 || e.status === 403) {
           clearToken();
           setAdminUI(false);
-          showToast('Токен автора недійсний або прострочений. Увійдіть повторно.', 'warning');
+          showToast('Сесію завершено — увійдіть повторно.', 'warning');
         }
       }
     }
@@ -2173,7 +2222,7 @@
         discoverFromTree(tree, true);
       } catch (e) {
         if (e.status === 403) {
-          showToast('Не вдалося завантажити каталог (перевищено ліміт запитів GitHub API). Спробуйте пізніше.', 'error');
+          showToast('Не вдалося завантажити каталог. Спробуйте пізніше.', 'error');
         }
       }
     }
@@ -2287,7 +2336,7 @@
       </li>
       <li class="folder-item ${currentView === '__ROOT__' ? 'active' : ''}">
         <button type="button" class="folder-btn" data-view="__ROOT__">
-          <span class="folder-left"><span aria-hidden="true">🏠</span><span class="folder-name">Корінь репозиторію</span></span>
+          <span class="folder-left"><span aria-hidden="true">🏠</span><span class="folder-name">Загальні</span></span>
           <span class="folder-count">${rootItems.length}</span>
         </button>
       </li>
@@ -2295,7 +2344,7 @@
 
     const sortedFolders = [...db.folders].sort((a, b) => a.path.localeCompare(b.path, 'uk'));
     if (!sortedFolders.length) {
-      $('realFolderList').innerHTML = `<li style="padding:6px 10px; font-size:12.5px; color:var(--text-muted);">Папок поки немає</li>`;
+      $('realFolderList').innerHTML = `<li style="padding:6px 10px; font-size:12.5px; color:var(--text-muted);">Розділів поки немає</li>`;
     } else {
       $('realFolderList').innerHTML = sortedFolders.map(f => {
         const depth = f.path.split('/').length - 1;
@@ -2303,7 +2352,7 @@
         const indentStyle = depth > 0 ? `style="padding-left:${Math.min(48, 10 + depth * 14)}px"` : '';
         return `
           <li class="folder-item ${currentView === f.path ? 'active' : ''}">
-            <button type="button" class="folder-btn" data-view="${escapeHtml(f.path)}" title="${escapeHtml(f.path)}" ${indentStyle}>
+            <button type="button" class="folder-btn" data-view="${escapeHtml(f.path)}" title="${escapeHtml(isAdmin ? f.path : f.name)}" ${indentStyle}>
               <span class="folder-left"><span aria-hidden="true">📁</span><span class="folder-name">${escapeHtml(f.name)}</span></span>
               <span class="folder-count">${count}</span>
             </button>
@@ -2448,7 +2497,7 @@
     updateLegacyThumbBanner();
 
     if (currentView === '__ALL__') $('currentFolderTitle').textContent = '🌐 Усі розробки';
-    else if (currentView === '__ROOT__') $('currentFolderTitle').textContent = '🏠 Корінь репозиторію';
+    else if (currentView === '__ROOT__') $('currentFolderTitle').textContent = '🏠 Загальні';
     else if (isTrash) $('currentFolderTitle').textContent = '🗑 Кошик';
     else $('currentFolderTitle').textContent = '📁 ' + getFolderDisplayName(currentView);
 
@@ -2466,8 +2515,8 @@
     if (!list.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <p style="font-size:16px; font-weight:600; color:var(--text); margin-bottom:6px;">${isTrash ? 'Кошик порожній' : 'У цій папці поки немає розробок'}</p>
-          <p style="font-size:13.5px;">${isTrash ? 'Видалені файли з’являтимуться тут із можливістю відновлення.' : 'Натисніть «+ Додати розробку» або «🔄 Синхронізувати» у режимі автора.'}</p>
+          <p style="font-size:16px; font-weight:600; color:var(--text); margin-bottom:6px;">${isTrash ? 'Кошик порожній' : 'У цьому розділі поки немає матеріалів'}</p>
+          <p style="font-size:13.5px;">${isTrash ? 'Видалені файли з’являтимуться тут із можливістю відновлення.' : (isAdmin ? 'Натисніть «+ Додати розробку» або «🔄 Синхронізувати».' : 'Перегляньте інші розділи або завітайте пізніше.')}</p>
         </div>`;
       $('resultCount').textContent = '(0)';
       return;
@@ -2482,20 +2531,24 @@
         ? `Було в: ${getFolderDisplayName(item.originalFolder)}`
         : getFolderDisplayName(item.folder);
 
-      const searchText = `${item.title} ${item.description} ${item.path} ${folderLabel}`.toLowerCase();
+      const searchText = (isAdmin
+        ? `${item.title} ${item.description} ${item.path} ${folderLabel}`
+        : `${item.title} ${item.description} ${folderLabel}`
+      ).toLowerCase();
 
       const previewAttr = (!hasThumb && !isTrash)
         ? `data-live-url="${escapeHtml(directUrl)}" data-live-title="${escapeHtml(item.title)}"`
         : '';
 
+      const placeholderLabel = isAdmin ? getBaseName(item.path) : item.title;
       const previewHtml = hasThumb
         ? `<img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />`
-        : `<div class="preview-placeholder"><span style="font-size:30px;" aria-hidden="true">${isTrash ? '🗑' : '🖥️'}</span><span>${escapeHtml(getBaseName(item.path))}</span></div>`;
+        : `<div class="preview-placeholder"><span style="font-size:30px;" aria-hidden="true">${isTrash ? '🗑' : '🖥️'}</span><span>${escapeHtml(placeholderLabel)}</span></div>`;
 
       const overlayHtml = isTrash ? '' : `
         <div class="preview-overlay">
           <button type="button" class="btn btn-sm overlay-btn" data-quick-preview="${escapeHtml(item.id)}">👁 Перегляд</button>
-          ${!hasThumb ? `<button type="button" class="btn btn-sm overlay-btn" data-toggle-card-live="${escapeHtml(item.id)}" title="Завантажити живе прев'ю в цій картці">▶ Живе</button>` : ''}
+          ${!hasThumb ? `<button type="button" class="btn btn-sm overlay-btn" data-toggle-card-live="${escapeHtml(item.id)}" title="Увімкнути живе прев'ю">▶ Живе</button>` : ''}
         </div>
       `;
 
@@ -2504,7 +2557,7 @@
         <button type="button" class="btn btn-danger btn-sm" data-purge="${escapeHtml(item.id)}">❌ Назавжди</button>
       ` : `
         <a class="btn btn-primary btn-sm btn-open" href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer">↗ Відкрити</a>
-        <button type="button" class="btn btn-sm" data-copy-perm="${escapeHtml(permUrl)}" title="Скопіювати постійне посилання (не ламається при переміщенні файлу)" aria-label="Скопіювати постійне посилання">🔗 Лінк</button>
+        <button type="button" class="btn btn-sm" data-copy-perm="${escapeHtml(permUrl)}" title="Скопіювати посилання" aria-label="Скопіювати посилання">🔗 Лінк</button>
         <button type="button" class="btn btn-icon admin-only" data-move="${escapeHtml(item.id)}" title="Перемістити в іншу папку" aria-label="Перемістити">📂</button>
         <button type="button" class="btn btn-icon admin-only" data-copy-item="${escapeHtml(item.id)}" title="Копіювати (дублікат)" aria-label="Копіювати">📋</button>
         <button type="button" class="btn btn-icon admin-only" data-edit="${escapeHtml(item.id)}" title="Редагувати опис або файл" aria-label="Редагувати">✏️</button>
@@ -2540,7 +2593,7 @@
 
     grid.querySelectorAll('[data-copy-perm]').forEach(btn => {
       btn.addEventListener('click', () => {
-        copyTextSafe(btn.dataset.copyPerm, 'Постійне посилання скопійовано!');
+        copyTextSafe(btn.dataset.copyPerm, 'Посилання скопійовано!');
       });
     });
 
@@ -2567,7 +2620,7 @@
         $('previewModalTitle').textContent = item.title;
         $('previewModalLink').href = directUrl;
         $('previewModalIframe').src = directUrl;
-        $('previewModalCopyPermBtn').onclick = () => copyTextSafe(permUrl, 'Постійне посилання скопійовано!');
+        $('previewModalCopyPermBtn').onclick = () => copyTextSafe(permUrl, 'Посилання скопійовано!');
         $('previewModalCopyDirectBtn').onclick = () => copyTextSafe(directUrl, 'Пряме посилання скопійовано!');
         openModal('previewModal');
       });
@@ -2652,7 +2705,6 @@
 
   // === АВТОРИЗАЦІЯ ===
   $('btnAuth').addEventListener('click', () => {
-    $('authRepoLabel').textContent = `${CONFIG.owner}/${CONFIG.repo}`;
     $('tokenInput').value = getToken();
     $('rememberTokenCheckbox').checked = isTokenPersistent();
     openModal('authModal');
@@ -2661,25 +2713,28 @@
   $('btnSaveToken').addEventListener('click', async () => {
     const token = $('tokenInput').value.trim();
     const remember = $('rememberTokenCheckbox').checked;
-    if (!token) return showToast('Вставте GitHub токен', 'error');
+    if (!token) return showToast('Введіть ключ доступу', 'error');
 
     const btn = $('btnSaveToken');
     btn.disabled = true;
     btn.textContent = 'Перевірка...';
     try {
-      // Перевіряємо токен ДО запису у сховище браузера
+      // Перевіряємо ключ ДО запису у сховище браузера
       const repoInfo = await ghRequest(`/repos/${CONFIG.owner}/${CONFIG.repo}`, {}, token);
       if (!repoInfo.permissions || !repoInfo.permissions.push) {
-        throw new Error('Токен не має прав на запис (Contents: Read and write) у цей репозиторій.');
+        throw new Error('Недостатньо прав для доступу.');
       }
       saveToken(token, remember);
       setAdminUI(true);
       await loadCatalogData(true);
       renderAll();
       closeModal('authModal');
-      showToast('Успішний вхід у режим автора!', 'success');
+      showToast('Вхід виконано!', 'success');
     } catch (e) {
-      showToast('Помилка входу: ' + e.message, 'error');
+      const msg = e.status === 401 || e.status === 403
+        ? 'Невірний ключ або недостатньо прав.'
+        : (e.message || 'Помилка доступу.');
+      showToast(msg, 'error');
     } finally {
       btn.disabled = false;
       btn.textContent = 'Увійти';
@@ -2691,7 +2746,8 @@
     loadedCatalogSha = null;
     setAdminUI(false);
     closeModal('authModal');
-    showToast('Ви вийшли з режиму автора.');
+    renderAll();
+    showToast('Ви вийшли.');
   });
 
   // === СИНХРОНІЗАЦІЯ З АУДИТОМ ===
@@ -3579,7 +3635,7 @@
         if (e.status === 401 || e.status === 403) {
           clearToken();
           setAdminUI(false);
-          showToast('Сесія автора закінчилась — увійдіть повторно.', 'warning');
+          showToast('Сесію завершено — увійдіть повторно.', 'warning');
         } else {
           // Тимчасово немає мережі — не скидаємо токен
           setAdminUI(true);
@@ -3587,7 +3643,7 @@
       }
     }
 
-    $('catalogGrid').innerHTML = '<div class="empty-state">Завантаження каталогу my3Dlab...</div>';
+    $('catalogGrid').innerHTML = '<div class="empty-state">Завантаження каталогу...</div>';
     await loadCatalogData(isAdmin);
 
     if (currentView !== '__ALL__' && currentView !== '__ROOT__' && currentView !== '__TRASH__' && !db.folders.some(f => f.path === currentView)) {
