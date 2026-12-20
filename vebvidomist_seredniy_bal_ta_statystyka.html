@@ -3295,14 +3295,6 @@
           const totalLabel = isAvg ? `Сер.: ${formatAvgDisplay(totalVal)}` : `Сер.: ${Math.round(totalVal)}%`;
           ctx.fillText(totalLabel, cssWidth - rightPad, Math.max(topPad + 12, yLine - 3));
         }
-
-        if (options.forExport) {
-          ctx.fillStyle = '#64748b';
-          ctx.font = '11px Inter, system-ui, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(`${APP_CONFIG.DEVELOPER_NAME} · ${APP_CONFIG.CREATED_YEAR}`, cssWidth - rightPad, cssHeight - 12);
-        }
       }
 
       function exportStatsChartPng() {
@@ -4740,7 +4732,6 @@ ${inner}
         bodyHtml += `
           <div class="print-footer">
             <span>${escapeHtml(APP_CONFIG.SCHOOL_NAME)}</span>
-            <span>${escapeHtml(APP_CONFIG.DEVELOPER_NAME)} · ${escapeHtml(APP_CONFIG.CREATED_YEAR)}</span>
           </div>
         `;
         printArea.innerHTML = bodyHtml;
